@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>user_id.exe ☆</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=Nunito:wght@500;700;800&display=swap');
+
+    :root {
+      --bg-sky-1: #9ed8ff;
+      --bg-sky-2: #d8f1ff;
+      --bg-sky-3: #63b5f7;
+      --aero-blue: #1e88e5;
+      --aero-deep: #0d5ca8;
+      --aero-cyan: #5ce1e6;
+      --border-blue: #7cb9e8;
+      --text-main: #1b3652;
+      --text-muted: #5a7b9c;
+      --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 2 L3 19 L8 14 L12 22 L15 20.5 L11 13 L18 13 Z' fill='%23ffffff' stroke='%230d5ca8' stroke-width='2' stroke-linejoin='round'/><path d='M5 5 L5 14 L8.5 11 L13.5 11 Z' fill='%235ce1e6' opacity='0.65'/></svg>") 2 2, auto;
+      --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' fill='%235ce1e6' stroke='%230d5ca8' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.5' fill='%23ffffff'/></svg>") 12 12, pointer;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: var(--cursor-default);
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+    }
+
+    a, button, .clickable {
+      cursor: var(--cursor-pointer) !important;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,255,255,0.85) 0%, transparent 40%),
+        radial-gradient(circle at 82% 78%, rgba(92,225,230,0.45) 0%, transparent 45%),
+        linear-gradient(160deg, var(--bg-sky-3) 0%, var(--bg-sky-1) 48%, var(--bg-sky-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle grid & floating sparkles */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-sparkle {
+      position: fixed;
+      color: #ffffff;
+      text-shadow: 0 0 8px #5ce1e6, 0 0 14px #1e88e5;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle 3.2s infinite ease-in-out;
+      user-select: none;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+    }
+
+    /* ================= OPENING / BOOT SCREEN ================= */
+    #boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: linear-gradient(165deg, #4da6f2 0%, #9fd8ff 52%, #e6f6ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    #boot-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .boot-box {
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 14px 34px rgba(13, 92, 168, 0.28), inset 0 2px 6px #ffffff;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .boot-top {
+      background: linear-gradient(180deg, #58b8ff 0%, #1976d2 52%, #0d5ca8 100%);
+      color: #fff;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      padding: 7px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+    }
+
+    .boot-body {
+      padding: 20px 18px;
+    }
+
+    .boot-title {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--aero-deep);
+      margin-bottom: 4px;
+    }
+
+    .boot-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 16px;
+      background: #e1f2ff;
+      border: 1.5px solid #86c3f5;
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: inset 0 2px 4px rgba(13, 92, 168, 0.18);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #a6f2ff 0%, #2998ff 50%, #0e6bc9 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+      transition: width 0.12s linear;
+    }
+
+    .gel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #2b82d9;
+      background: linear-gradient(180deg, #ffffff 0%, #bce3ff 48%, #63b8ff 52%, #bfe5ff 100%);
+      color: #0b4885;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.22), inset 0 1.5px 1px #ffffff;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .gel-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .gel-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* ================= MAIN WINDOW ================= */
+    .window-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 600px;
+      background: rgba(246, 252, 255, 0.92);
+      border: 2px solid #ffffff;
+      border-radius: 20px;
+      box-shadow:
+        0 18px 42px rgba(13, 92, 168, 0.28),
+        0 0 0 1.5px #7ab8eb,
+        inset 0 2px 8px #ffffff;
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Sliced Cyber Top Banner */
+    .top-banner {
+      position: relative;
+      height: 76px;
+      background:
+        radial-gradient(circle at 85% 25%, rgba(255,255,255,0.95) 0%, rgba(168,225,255,0.4) 35%, transparent 65%),
+        linear-gradient(125deg, #0d5ca8 0%, #2490eb 48%, #7cd4ff 100%);
+      border-bottom: 2px solid #7ab8eb;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Diagonal cyber slice overlay */
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: -25px;
+      width: 210px;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(212,240,255,0.55) 100%);
+      transform: skewX(-28deg);
+      border-left: 2px solid #ffffff;
+      pointer-events: none;
+    }
+
+    .banner-row-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .site-title {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 0 #0a4987, 0 0 10px rgba(255,255,255,0.65);
+      letter-spacing: 0.5px;
+    }
+
+    .win-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .win-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid #4c95d4;
+      background: linear-gradient(180deg, #ffffff 0%, #9cd4ff 60%, #4da6f2 100%);
+      box-shadow: inset 0 1px 1px #fff;
+    }
+
+    .banner-row-bot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: #e9f7ff;
+      text-shadow: 0 1px 2px rgba(10, 73, 135, 0.7);
+    }
+
+    .credit-tag {
+      color: #0d5ca8;
+      text-shadow: none;
+      background: rgba(255,255,255,0.75);
+      padding: 1px 7px;
+      border-radius: 999px;
+      border: 1px solid #8ec8f5;
+    }
+
+    /* Nav Tabs + Mini Player Row */
+    .nav-bar {
+      background: linear-gradient(180deg, #ffffff 0%, #e1f2ff 100%);
+      border-bottom: 1.5px solid #96cbf5;
+      padding: 8px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 7px;
+    }
+
+    .tab-pill {
+      padding: 5px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #6baee6;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f3ff 49%, #c5e5ff 51%, #eef8ff 100%);
+      color: #2c6296;
+      font-family: 'Silkscreen', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      box-shadow: 0 2px 4px rgba(13, 92, 168, 0.12), inset 0 1px 0 #ffffff;
+      transition: all 0.15s ease;
+    }
+
+    .tab-pill:hover {
+      border-color: #2182db;
+      transform: translateY(-1px);
+    }
+
+    .tab-pill.active {
+      border-color: #0d5ca8;
+      background: linear-gradient(180deg, #9ce0ff 0%, #2693f2 49%, #0d68c4 51%, #57b8ff 100%);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(7, 48, 92, 0.65);
+      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.28), inset 0 1px 1px rgba(255,255,255,0.85);
+    }
+
+    /* Mini MP3 Box */
+    .mini-player {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid #8ec8f5;
+      border-radius: 10px;
+      padding: 3px 9px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: #1f5c96;
+      box-shadow: inset 0 1px 3px rgba(13, 92, 168, 0.12);
+    }
+
+    .player-controls {
+      display: flex;
+      gap: 4px;
+      color: #1976d2;
+      font-weight: 700;
+    }
+
+    /* Sub-status ribbon */
+    .status-ribbon {
+      background: repeating-linear-gradient(
+        -45deg,
+        #eaf6ff,
+        #eaf6ff 6px,
+        #dff0ff 6px,
+        #dff0ff 12px
+      );
+      border-bottom: 1.5px solid #a7d4f7;
+      padding: 5px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      color: #27649e;
+    }
+
+    .viewing-pill {
+      background: linear-gradient(180deg, #3ba1f7 0%, #1167bf 100%);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid #0b4a8c;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+    }
+
+    /* ================= CONTENT AREA ================= */
+    .content-area {
+      padding: 12px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Top Profile + About Split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .aero-card {
+      background: #ffffff;
+      border: 1.5px solid #8ec8f5;
+      border-radius: 14px;
+      padding: 9px;
+      box-shadow: 0 3px 10px rgba(25, 118, 210, 0.08), inset 0 1px 0 #ffffff;
+    }
+
+    .card-header-pill {
+      background: linear-gradient(180deg, #ffffff 0%, #d9eeff 50%, #b5ddff 100%);
+      border: 1px solid #7ab8eb;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #135494;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .profile-inner {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .avatar-frame {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      border: 2px solid #59aee8;
+      background: linear-gradient(135deg, #d6eeff, #ffffff);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.16);
+      position: relative;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-placeholder {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      color: #5a8ec2;
+      text-align: center;
+      padding: 4px;
+      line-height: 1.3;
+    }
+
+    .info-list {
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .info-list span {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #1976d2;
+    }
+
+    .online-strip {
+      margin-top: 8px;
+      background: #eef9f1;
+      border: 1px solid #9be0b0;
+      border-radius: 8px;
+      padding: 3px 8px;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #1f7a3d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .online-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2ecc71;
+      box-shadow: 0 0 6px #2ecc71;
+      margin-right: 4px;
+    }
+
+    .about-scroll {
+      height: 92px;
+      overflow-y: auto;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #294c70;
+      background: #f5fbff;
+      border: 1px solid #cbe6fc;
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+
+    /* Diagonal Hatch Divider */
+    .hatch-divider {
+      height: 8px;
+      margin: 8px 0;
+      background: repeating-linear-gradient(
+        -55deg,
+        #96cbf5,
+        #96cbf5 2px,
+        transparent 2px,
+        transparent 6px
+      );
+      opacity: 0.75;
+    }
+
+    /* ================= 4-BOX 2x2 BENTO GRID ================= */
+    .bento-four {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .mini-box-title {
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(180deg, #54b4ff 0%, #1772cc 100%);
+      padding: 3px 9px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+    }
+
+    .mini-box-title.alt {
+      background: linear-gradient(180deg, #7cd4ff 0%, #2b8be0 100%);
+    }
+
+    .compact-list {
+      list-style: none;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #26486b;
+    }
+
+    .compact-list li::before {
+      content: "☆ ";
+      color: #2693f2;
+      font-weight: bold;
+    }
+
+    .compact-list.dislike li::before {
+      content: "× ";
+      color: #5a8ec2;
+    }
+
+    /* Stat / Currently Bars */
+    .stat-row {
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #1f5c96;
+      margin-bottom: 2px;
+    }
+
+    .stat-bar {
+      height: 9px;
+      background: #e1f2ff;
+      border: 1px solid #8ec8f5;
+      border-radius: 999px;
+      padding: 1px;
+      overflow: hidden;
+    }
+
+    .stat-bar > div {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #9ef4ff 0%, #2196f3 100%);
+    }
+
+    /* Stamp / Blinkie Wall */
+    .stamp-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      justify-content: center;
+      padding-top: 2px;
+    }
+
+    .blinkie-slot {
+      width: 118px;
+      height: 18px;
+      border-radius: 4px;
+      border: 1px solid #6baee6;
+      background: linear-gradient(90deg, #1b78d4, #63c5ff, #1b78d4);
+      background-size: 200% 100%;
+      animation: blinkieShift 2.5s linear infinite;
+      color: #ffffff;
+      font-family: 'Silkscreen', monospace;
+      font-size: 8.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-shadow: 0 1px 1px #083b6e;
+      overflow: hidden;
+    }
+
+    .stamp-88x31 {
+      width: 78px;
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid #6baee6;
+      background: linear-gradient(180deg, #ffffff 0%, #c7e7ff 100%);
+      color: #0d5ca8;
+      font-family: 'Silkscreen', monospace;
+      font-size: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.1;
+      overflow: hidden;
+    }
+
+    .blinkie-slot img, .stamp-88x31 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes blinkieShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    /* ================= GALLERY TAB ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .gal-item {
+      background: #ffffff;
+      border: 1.5px solid #8ec8f5;
+      border-radius: 14px;
+      padding: 7px;
+      text-align: center;
+      transition: transform 0.15s ease;
+    }
+
+    .gal-item:hover {
+      transform: translateY(-2px);
+      border-color: #2196f3;
+    }
+
+    .gal-img-box {
+      width: 100%;
+      height: 115px;
+      border-radius: 10px;
+      border: 1px solid #b5ddff;
+      background: linear-gradient(135deg, #e3f3ff, #ffffff);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 5px;
+    }
+
+    .gal-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gal-caption {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #27649e;
+    }
+
+    /* ================= FRIENDS TAB ================= */
+    .friends-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .friend-card {
+      background: #ffffff;
+      border: 1.5px solid #8ec8f5;
+      border-radius: 14px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 2px 6px rgba(13, 92, 168, 0.07);
+    }
+
+    .friend-icon {
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+      border-radius: 11px;
+      border: 1.5px solid #59aee8;
+      background: #e3f3ff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .friend-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .friend-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .friend-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .friend-name {
+      font-family: 'Pixelify Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0d5ca8;
+    }
+
+    .friend-tag {
+      font-family: 'Silkscreen', monospace;
+      font-size: 8.5px;
+      background: #dff1ff;
+      border: 1px solid #8ec8f5;
+      color: #1976d2;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .friend-desc {
+      font-size: 11.5px;
+      color: #46688a;
+      line-height: 1.35;
+    }
+
+    /* Bottom Footer Bar */
+    .bottom-bar {
+      background: linear-gradient(180deg, #e1f2ff 0%, #b9e0ff 100%);
+      border-top: 1.5px solid #8ec8f5;
+      padding: 7px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .social-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mini-link {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #0d5ca8;
+      background: #ffffff;
+      border: 1px solid #6baee6;
+      border-radius: 999px;
+      padding: 2px 9px;
+      text-decoration: none;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .mini-link:hover {
+      background: #1e88e5;
+      color: #ffffff;
+    }
+
+    .watermark {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9.5px;
+      color: #3a6fa3;
+    }
+
+    /* Lightbox Modal */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 55, 99, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+
+    #lightbox.open {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 90%;
+      max-height: 80vh;
+      border-radius: 14px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 520px) {
+      .hero-grid, .bento-four {
+        grid-template-columns: 1fr;
+      }
+      .top-banner::after {
+        width: 120px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating background sparkles -->
+  <div class="bg-sparkle" style="top: 8%; left: 10%; font-size: 18px;">✦</div>
+  <div class="bg-sparkle" style="top: 18%; right: 12%; font-size: 14px; animation-delay: 0.8s;">☆</div>
+  <div class="bg-sparkle" style="bottom: 14%; left: 14%; font-size: 15px; animation-delay: 1.5s;">✧</div>
+  <div class="bg-sparkle" style="bottom: 10%; right: 9%; font-size: 20px; animation-delay: 2.1s;">✦</div>
+
+  <!-- ================= OPENING / BOOT SCREEN ================= -->
+  <div id="boot-screen">
+    <div class="boot-box">
+      <div class="boot-top">
+        <span>system_boot.exe</span>
+        <span>☆ ✧ ☆</span>
+      </div>
+      <div class="boot-body">
+        <div class="boot-title">welcome ( ˙꒳˙ ) ☆</div>
+        <div class="boot-sub" id="boot-status">loading files... 0%</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="boot-bar"></div>
+        </div>
+        <button class="gel-btn clickable" id="enter-btn" style="opacity: 0.45;" disabled>
+          [ ENTER ] ✧
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN OS WINDOW ================= -->
+  <div class="window-shell">
+
+    <!-- Top Cyber Banner -->
+    <div class="top-banner">
+      <div class="banner-row-top">
+        <div class="site-title">your title here! ☆</div>
+        <div class="win-dots">
+          <div class="win-dot"></div>
+          <div class="win-dot"></div>
+          <div class="win-dot"></div>
+        </div>
+      </div>
+      <div class="banner-row-bot">
+        <span>https://yourname.carrd.co ✧</span>
+        <span class="credit-tag">f2u by zxo</span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs + Mini Player -->
+    <div class="nav-bar">
+      <div class="tab-group">
+        <button class="tab-pill active clickable" data-tab="home">HOME</button>
+        <button class="tab-pill clickable" data-tab="gallery">GALLERY</button>
+        <button class="tab-pill clickable" data-tab="friends">FRIENDS</button>
+      </div>
+
+      <div class="mini-player clickable" id="player-toggle" title="click to toggle">
+        <span id="track-text">♪ track_01.mp3</span>
+        <div class="player-controls">
+          <span>◄</span>
+          <span id="play-icon">❚❚</span>
+          <span>►</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sub-status Ribbon -->
+    <div class="status-ribbon">
+      <span>CURRENTLY VIEWING: <strong id="current-label">HOME</strong></span>
+      <span>( ´ ▽ ` )ﾉ ☆</span>
+    </div>
+
+    <!-- ================= TAB CONTENT ================= -->
+    <div class="content-area">
+
+      <!-- TAB 1: HOME -->
+      <div class="tab-panel active" id="tab-home">
+
+        <!-- Top Profile + About Me -->
+        <div class="hero-grid">
+          <!-- Profile Box -->
+          <div class="aero-card">
+            <div class="card-header-pill">
+              <span>USER.INFO ☆</span>
+              <span>ID #001</span>
+            </div>
+            <div class="profile-inner">
+              <div class="avatar-frame">
+                <!-- Replace src with your image path e.g. image/avatar.png -->
+                <img src="image/avatar.png" alt="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="img-placeholder" style="display:none;">image/<br>avatar.png</div>
+              </div>
+              <div class="info-list">
+                <div><span>NAME:</span> your name</div>
+                <div><span>PRN:</span> any / prns</div>
+                <div><span>AGE:</span> 00 (00/00)</div>
+                <div><span>LOC:</span> somewhere ☆</div>
+              </div>
+            </div>
+            <div class="online-strip">
+              <span><i class="online-dot"></i>online now!</span>
+              <span>say hi? ( ˙꒳˙ )</span>
+            </div>
+          </div>
+
+          <!-- About Me Box -->
+          <div class="aero-card">
+            <div class="card-header-pill">
+              <span>ABOUT ME ✧</span>
+              <span>README.TXT</span>
+            </div>
+            <div class="about-scroll">
+              hi (´･ω･`) write a short intro here.<br><br>
+              keep it chill or put whatever u want—hobbies, timezone, fav games, or random notes. this box scrolls if u type a lot ☆
+            </div>
+          </div>
+        </div>
+
+        <div class="hatch-divider"></div>
+
+        <!-- 4-BOX 2x2 GRID UNDERNEATH -->
+        <div class="bento-four">
+
+          <!-- Box 1: Likes -->
+          <div class="aero-card">
+            <div class="mini-box-title">
+              <span>LIKES ( ´ ▽ ` )</span>
+              <span>+</span>
+            </div>
+            <ul class="compact-list">
+              <li>thing one / favs</li>
+              <li>thing two here</li>
+              <li>music &amp; games</li>
+              <li>item four ☆</li>
+            </ul>
+          </div>
+
+          <!-- Box 2: Dislikes -->
+          <div class="aero-card">
+            <div class="mini-box-title alt">
+              <span>DISLIKES (¬_¬")</span>
+              <span>-</span>
+            </div>
+            <ul class="compact-list dislike">
+              <li>basic dni stuff</li>
+              <li>thing two here</li>
+              <li>lag &amp; bugs</li>
+              <li>item four</li>
+            </ul>
+          </div>
+
+          <!-- Box 3: Status / Currently -->
+          <div class="aero-card">
+            <div class="mini-box-title alt">
+              <span>STATUS ✧</span>
+              <span>100%</span>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>ENERGY</span><span>75%</span></div>
+              <div class="stat-bar"><div style="width: 75%;"></div></div>
+            </div>
+            <div class="stat-row">
+              <div class="stat-label"><span>SOCIAL</span><span>40%</span></div>
+              <div class="stat-bar"><div style="width: 40%;"></div></div>
+            </div>
+            <div class="stat-row" style="margin-bottom:0;">
+              <div class="stat-label"><span>MOOD</span><span>chill ( ˙꒳˙ )</span></div>
+              <div class="stat-bar"><div style="width: 90%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Box 4: Stamp / Blinkie Wall -->
+          <div class="aero-card">
+            <div class="mini-box-title">
+              <span>STAMPS / BLINKIES ☆</span>
+              <span>✦</span>
+            </div>
+            <div class="stamp-wall">
+              <!-- Swap these with <img src="image/blinkie1.gif"> or <img src="image/stamp1.png"> -->
+              <div class="blinkie-slot">☆ cyber angel ☆</div>
+              <div class="stamp-88x31">aero<br>user ✧</div>
+              <div class="stamp-88x31">2000s<br>web ☆</div>
+              <div class="blinkie-slot">✧ i &lt;3 blue ✧</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- TAB 2: GALLERY -->
+      <div class="tab-panel" id="tab-gallery">
+        <div class="card-header-pill">
+          <span>GALLERY.DIR ☆ (click image to zoom)</span>
+          <span>4 ITEMS</span>
+        </div>
+        <div class="gallery-grid">
+          <div class="gal-item clickable" onclick="openZoom(this)">
+            <div class="gal-img-box">
+              <img src="image/gal1.png" alt="gal 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">image/gal1.png<br>☆</div>
+            </div>
+            <div class="gal-caption">01 // caption here</div>
+          </div>
+
+          <div class="gal-item clickable" onclick="openZoom(this)">
+            <div class="gal-img-box">
+              <img src="image/gal2.png" alt="gal 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">image/gal2.png<br>✧</div>
+            </div>
+            <div class="gal-caption">02 // caption here</div>
+          </div>
+
+          <div class="gal-item clickable" onclick="openZoom(this)">
+            <div class="gal-img-box">
+              <img src="image/gal3.png" alt="gal 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">image/gal3.png<br>☆</div>
+            </div>
+            <div class="gal-caption">03 // caption here</div>
+          </div>
+
+          <div class="gal-item clickable" onclick="openZoom(this)">
+            <div class="gal-img-box">
+              <img src="image/gal4.png" alt="gal 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">image/gal4.png<br>✧</div>
+            </div>
+            <div class="gal-caption">04 // caption here</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: FRIENDS -->
+      <div class="tab-panel" id="tab-friends">
+        <div class="card-header-pill">
+          <span>FRIENDS LIST ( ´ ▽ ` )ﾉ</span>
+          <span>3 ONLINE</span>
+        </div>
+
+        <div class="friends-list">
+          <!-- Friend 1 -->
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/friend1.png" alt="friend 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">friend1<br>.png</div>
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend one</span>
+                <span class="friend-tag">bestie ☆</span>
+              </div>
+              <div class="friend-desc">short description here ( ˙꒳˙ )</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+
+          <!-- Friend 2 -->
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/friend2.png" alt="friend 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">friend2<br>.png</div>
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend two</span>
+                <span class="friend-tag">mutual ✧</span>
+              </div>
+              <div class="friend-desc">another short note goes right here</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+
+          <!-- Friend 3 -->
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/friend3.png" alt="friend 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="img-placeholder" style="display:none;">friend3<br>.png</div>
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend three</span>
+                <span class="friend-tag">twin ☆</span>
+              </div>
+              <div class="friend-desc">cool person u should check out</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Links & Watermark -->
+    <div class="bottom-bar">
+      <div class="social-pills">
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">x / twitter</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">insta</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">discord</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">toyhouse</a>
+      </div>
+      <div class="watermark">template by zxo ☆</div>
+    </div>
+
+  </div>
+
+  <!-- Zoom Lightbox -->
+  <div id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="zoomed" />
+  </div>
+
+  <script>
+    // Soft glossy click SFX using Web Audio API
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playClick() {
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(760, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1180, audioCtx.currentTime + 0.055);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.065);
+    }
+
+    // Boot / Opening Loading Bar
+    let pct = 0;
+    const bootBar = document.getElementById('boot-bar');
+    const bootStatus = document.getElementById('boot-status');
+    const enterBtn = document.getElementById('enter-btn');
+    const bootScreen = document.getElementById('boot-screen');
+
+    const loadTimer = setInterval(() => {
+      pct += Math.floor(Math.random() * 18) + 10;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(loadTimer);
+        bootStatus.textContent = 'ready! ( ´ ▽ ` )ﾉ';
+        enterBtn.disabled = false;
+        enterBtn.style.opacity = '1';
+      } else {
+        bootStatus.textContent = `loading files... ${pct}%`;
+      }
+      bootBar.style.width = pct + '%';
+    }, 140);
+
+    enterBtn.addEventListener('click', () => {
+      playClick();
+      bootScreen.classList.add('hidden');
+    });
+
+    // Tab Switching
+    const tabs = document.querySelectorAll('.tab-pill');
+    const panels = document.querySelectorAll('.tab-panel');
+    const currentLabel = document.getElementById('current-label');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        playClick();
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.getAttribute('data-tab');
+        document.getElementById('tab-' + target).classList.add('active');
+        currentLabel.textContent = target.toUpperCase();
+      });
+    });
+
+    // Fake Mini Player Toggle
+    let playing = true;
+    const playerToggle = document.getElementById('player-toggle');
+    const playIcon = document.getElementById('play-icon');
+    const trackText = document.getElementById('track-text');
+
+    playerToggle.addEventListener('click', () => {
+      playClick();
+      playing = !playing;
+      playIcon.textContent = playing ? '❚❚' : '▶';
+      trackText.textContent = playing ? '♪ track_01.mp3' : '♪ paused...';
+    });
+
+    // Gallery Lightbox
+    function openZoom(el) {
+      const img = el.querySelector('img');
+      if (img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0) {
+        playClick();
+        document.getElementById('lightbox-img').src = img.src;
+        document.getElementById('lightbox').classList.add('open');
+      }
+    }
+  </script>
+</body>
+</html>
