@@ -53,7 +53,6 @@
       position: relative;
     }
 
-    /* Crisp Grid + Floating Gloss Bubbles */
     body::before {
       content: "";
       position: fixed;
@@ -243,7 +242,6 @@
       backdrop-filter: blur(10px);
     }
 
-    /* Sliced Cyber Top Banner */
     .top-banner {
       position: relative;
       height: 78px;
@@ -326,7 +324,6 @@
       box-shadow: 0 2px 4px rgba(9, 72, 135, 0.16);
     }
 
-    /* Nav Tabs + SFX Pill Row */
     .nav-bar {
       background: linear-gradient(180deg, #f3faff 0%, #cde8ff 100%);
       border-bottom: 1.5px solid #75b7ed;
@@ -391,7 +388,6 @@
       color: #5c7d9e;
     }
 
-    /* Sub-status Ribbon with Page Arrows */
     .status-ribbon {
       background:
         repeating-linear-gradient(
@@ -458,7 +454,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Tinted Aero Glass Cards (not plain white) */
     .aero-card {
       position: relative;
       background:
@@ -490,7 +485,6 @@
       box-shadow: 0 1px 3px rgba(9, 72, 135, 0.12), inset 0 1px 0 #fff;
     }
 
-    /* Top Profile + About Split */
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
@@ -581,7 +575,7 @@
       box-shadow: inset 0 1px 4px rgba(9, 72, 135, 0.12);
     }
 
-    /* ================= LINED-UP GIF / BLINKIE STRIP ================= */
+    /* ================= LINED-UP BLINKIES / GIFS ================= */
     .gif-lineup-box {
       background:
         linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(177,224,255,0.78) 100%);
@@ -915,7 +909,6 @@
       line-height: 1.35;
     }
 
-    /* Bottom Footer Bar */
     .bottom-bar {
       background: linear-gradient(180deg, #d8eeff 0%, #a5d4ff 100%);
       border-top: 1.5px solid #6ab0e8;
@@ -969,7 +962,6 @@
 </head>
 <body>
 
-  <!-- Floating Bubbles & Sparkles -->
   <div class="bubble" style="width: 56px; height: 56px; left: 8%; animation-duration: 11s; animation-delay: 0s;"></div>
   <div class="bubble" style="width: 34px; height: 34px; left: 24%; animation-duration: 9s; animation-delay: 3s;"></div>
   <div class="bubble" style="width: 72px; height: 72px; left: 78%; animation-duration: 13s; animation-delay: 1.5s;"></div>
@@ -980,7 +972,7 @@
   <div class="bg-sparkle" style="bottom: 15%; left: 12%; font-size: 15px; animation-delay: 1.5s;">✧</div>
   <div class="bg-sparkle" style="bottom: 9%; right: 13%; font-size: 20px; animation-delay: 2.1s;">✦</div>
 
-  <!-- ================= BUBBLE OPENING / BOOT SCREEN ================= -->
+  <!-- ================= BUBBLE BOOT / OPENING SCREEN ================= -->
   <div id="boot-screen">
     <div class="bubble" style="width: 64px; height: 64px; left: 15%; animation-duration: 8s;"></div>
     <div class="bubble" style="width: 46px; height: 46px; left: 72%; animation-duration: 10s; animation-delay: 2s;"></div>
@@ -1007,7 +999,6 @@
   <!-- ================= MAIN OS WINDOW ================= -->
   <div class="window-shell">
 
-    <!-- Top Cyber Banner -->
     <div class="top-banner">
       <div class="banner-row-top">
         <div class="site-title">your title here! ☆</div>
@@ -1023,7 +1014,6 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs + SFX Toggle -->
     <div class="nav-bar">
       <div class="tab-group">
         <button class="tab-pill active clickable" data-tab="home">HOME</button>
@@ -1036,7 +1026,6 @@
       </button>
     </div>
 
-    <!-- Sub-status Ribbon with Arrows to Switch Pages -->
     <div class="status-ribbon">
       <span>VIEWING: <strong id="current-label">HOME</strong></span>
       <div class="page-switch">
@@ -1046,13 +1035,10 @@
       </div>
     </div>
 
-    <!-- ================= TAB CONTENT ================= -->
     <div class="content-area">
 
       <!-- PAGE 1: HOME -->
       <div class="tab-panel active" id="tab-home">
-
-        <!-- Top Profile + About Me -->
         <div class="hero-grid">
           <div class="aero-card">
             <div class="card-header-pill">
@@ -1102,10 +1088,8 @@
           </div>
         </div>
 
-        <!-- 4-BOX 2x2 GRID UNDERNEATH -->
+        <!-- 4-BOX 2x2 GRID -->
         <div class="bento-four">
-
-          <!-- Box 1: Likes -->
           <div class="aero-card">
             <div class="mini-box-title">
               <span>LIKES ( ´ ▽ ` )</span>
@@ -1119,7 +1103,6 @@
             </ul>
           </div>
 
-          <!-- Box 2: Dislikes -->
           <div class="aero-card">
             <div class="mini-box-title alt">
               <span>DISLIKES (¬_¬")</span>
@@ -1133,7 +1116,6 @@
             </ul>
           </div>
 
-          <!-- Box 3: Status Dials -->
           <div class="aero-card">
             <div class="mini-box-title alt">
               <span>STATUS DIALS ✧</span>
@@ -1158,7 +1140,6 @@
             </div>
           </div>
 
-          <!-- Box 4: Mini Calendar -->
           <div class="aero-card">
             <div class="mini-box-title">
               <span>CALENDAR ☆</span>
@@ -1172,12 +1153,258 @@
               <div class="cal-grid" id="cal-grid"></div>
             </div>
           </div>
-
         </div>
       </div>
 
       <!-- PAGE 2: COMMS + TOS -->
       <div class="tab-panel" id="tab-comms">
         <div class="comms-grid">
-          <!-- Left: Commissions -->
-          <div class
+          <div class="aero-card">
+            <div class="card-header-pill">
+              <span>COMMISSIONS ☆</span>
+              <span>OPEN / ASK</span>
+            </div>
+
+            <div class="tier-row">
+              <div class="tier-top">
+                <span>OPTION ONE</span>
+                <span class="tier-price">$00</span>
+              </div>
+              <div class="tier-desc">short info about this option ( ˙꒳˙ )</div>
+            </div>
+
+            <div class="tier-row">
+              <div class="tier-top">
+                <span>OPTION TWO</span>
+                <span class="tier-price">$00</span>
+              </div>
+              <div class="tier-desc">short info about this option ✧</div>
+            </div>
+
+            <div class="tier-row">
+              <div class="tier-top">
+                <span>EXTRA / ADD-ON</span>
+                <span class="tier-price">+$0</span>
+              </div>
+              <div class="tier-desc">extra details or turnaround note</div>
+            </div>
+          </div>
+
+          <div class="aero-card">
+            <div class="card-header-pill">
+              <span>TERMS OF SERVICE ✧</span>
+              <span>RULES.TXT</span>
+            </div>
+            <div class="tos-box">
+              <ul>
+                <li><strong>payment:</strong> upfront or 50/50 before starting.</li>
+                <li><strong>refs:</strong> clear visual references help a lot (´･ω･`).</li>
+                <li><strong>edits:</strong> minor tweaks free during wip stage.</li>
+                <li><strong>credit:</strong> always credit <strong>tokkieo</strong> when using/posting.</li>
+                <li><strong>rights:</strong> personal use unless commercial is agreed on.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGE 3: FRIENDS -->
+      <div class="tab-panel" id="tab-friends">
+        <div class="card-header-pill">
+          <span>FRIENDS LIST ( ´ ▽ ` )ﾉ</span>
+          <span>3 ONLINE</span>
+        </div>
+
+        <div class="friends-list">
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/81a6c79cd32ff1e6137160f2b1ab8bf0.jpg" alt="friend 1" />
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend one</span>
+                <span class="friend-tag">bestie ☆</span>
+              </div>
+              <div class="friend-desc">short description here ( ˙꒳˙ )</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/b5558eef6e9109ad19e0a80d0719c6c8.jpg" alt="friend 2" />
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend two</span>
+                <span class="friend-tag">mutual ✧</span>
+              </div>
+              <div class="friend-desc">another short note goes right here</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+
+          <div class="friend-card">
+            <div class="friend-icon">
+              <img src="image/da757d0226764f220596e2a390838e54.jpg" alt="friend 3" />
+            </div>
+            <div class="friend-info">
+              <div class="friend-top">
+                <span class="friend-name">friend three</span>
+                <span class="friend-tag">twin ☆</span>
+              </div>
+              <div class="friend-desc">cool person u should check out</div>
+            </div>
+            <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-bar">
+      <div class="social-pills">
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">x / twitter</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">insta</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">discord</a>
+        <a href="#" target="_blank" class="mini-link clickable" onclick="playClick()">toyhouse</a>
+      </div>
+      <div class="watermark">template by tokkieo ☆</div>
+    </div>
+
+  </div>
+
+  <script>
+    let sfxOn = true;
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playClick(freqStart = 780, freqEnd = 1220) {
+      if (!sfxOn) return;
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + 0.055);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.065);
+    }
+
+    const sfxToggle = document.getElementById('sfx-toggle');
+    const sfxLabel = document.getElementById('sfx-label');
+    sfxToggle.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      sfxToggle.classList.toggle('muted', !sfxOn);
+      sfxLabel.textContent = sfxOn ? 'SFX: ON ✧' : 'SFX: OFF';
+      if (sfxOn) playClick(650, 1100);
+    });
+
+    let pct = 0;
+    const bootBar = document.getElementById('boot-bar');
+    const bootStatus = document.getElementById('boot-status');
+    const enterBtn = document.getElementById('enter-btn');
+    const bootScreen = document.getElementById('boot-screen');
+
+    const loadTimer = setInterval(() => {
+      pct += Math.floor(Math.random() * 18) + 12;
+      if (pct >= 100) {
+        pct = 100;
+        clearInterval(loadTimer);
+        bootStatus.textContent = 'ready! ( ´ ▽ ` )ﾉ';
+        enterBtn.disabled = false;
+        enterBtn.style.opacity = '1';
+      } else {
+        bootStatus.textContent = `loading bubbles... ${pct}%`;
+      }
+      bootBar.style.width = pct + '%';
+    }, 130);
+
+    enterBtn.addEventListener('click', () => {
+      playClick(600, 1300);
+      bootScreen.classList.add('hidden');
+    });
+
+    const pageOrder = ['home', 'comms', 'friends'];
+    const labelMap = {
+      home: 'HOME',
+      comms: 'COMMS + TOS',
+      friends: 'FRIENDS'
+    };
+    const tabs = document.querySelectorAll('.tab-pill');
+    const panels = document.querySelectorAll('.tab-panel');
+    const currentLabel = document.getElementById('current-label');
+    let activePageIdx = 0;
+
+    function goToPage(index) {
+      playClick();
+      activePageIdx = (index + pageOrder.length) % pageOrder.length;
+      const target = pageOrder[activePageIdx];
+
+      tabs.forEach(t => t.classList.toggle('active', t.getAttribute('data-tab') === target));
+      panels.forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + target).classList.add('active');
+      currentLabel.textContent = labelMap[target];
+    }
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => goToPage(i));
+    });
+
+    document.getElementById('page-prev').addEventListener('click', () => goToPage(activePageIdx - 1));
+    document.getElementById('page-next').addEventListener('click', () => goToPage(activePageIdx + 1));
+
+    const dialPresets = [
+      { deg: '-120deg', label: '10%' },
+      { deg: '-35deg', label: '40%' },
+      { deg: '55deg', label: '75%' },
+      { deg: '125deg', label: '100%' }
+    ];
+
+    function spinDial(unit) {
+      playClick(920, 1280);
+      const knob = unit.querySelector('.dial-knob');
+      const valText = unit.querySelector('.dial-val');
+      let step = (parseInt(knob.getAttribute('data-step') || '0', 10) + 1) % dialPresets.length;
+      knob.setAttribute('data-step', step);
+      knob.style.setProperty('--deg', dialPresets[step].deg);
+      valText.textContent = dialPresets[step].label;
+    }
+
+    (function buildCalendar() {
+      const now = new Date();
+      const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+      document.getElementById('cal-month-name').textContent = months[now.getMonth()];
+      document.getElementById('cal-year').textContent = now.getFullYear();
+
+      const grid = document.getElementById('cal-grid');
+      const days = ['S','M','T','W','T','F','S'];
+      days.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-head';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day' + (d === now.getDate() ? ' today' : '');
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    })();
+  </script>
+</body>
+</html>
