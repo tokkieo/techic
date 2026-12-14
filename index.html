@@ -5,20 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>user_id.exe ☆</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Silkscreen:wght@400;700&family=Nunito:wght@500;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&family=Nunito:wght@600;700;800&display=swap');
 
     :root {
-      --bg-sky-1: #9ed8ff;
-      --bg-sky-2: #d8f1ff;
-      --bg-sky-3: #63b5f7;
-      --aero-blue: #1e88e5;
-      --aero-deep: #0d5ca8;
-      --aero-cyan: #5ce1e6;
-      --border-blue: #7cb9e8;
-      --text-main: #1b3652;
-      --text-muted: #5a7b9c;
-      --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 2 L3 19 L8 14 L12 22 L15 20.5 L11 13 L18 13 Z' fill='%23ffffff' stroke='%230d5ca8' stroke-width='2' stroke-linejoin='round'/><path d='M5 5 L5 14 L8.5 11 L13.5 11 Z' fill='%235ce1e6' opacity='0.65'/></svg>") 2 2, auto;
-      --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' fill='%235ce1e6' stroke='%230d5ca8' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.5' fill='%23ffffff'/></svg>") 12 12, pointer;
+      --bg-top: #3a9be8;
+      --bg-mid: #8fd1ff;
+      --bg-bot: #e3f5ff;
+      --aero-deep: #0b4f94;
+      --aero-mid: #1a7fd9;
+      --aero-bright: #5ce1e6;
+      --border-outer: #5da6e3;
+      --text-main: #16324f;
+      --text-soft: #4e7396;
+      --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 2 L3 19 L8 14 L12 22 L15 20.5 L11 13 L18 13 Z' fill='%23ffffff' stroke='%230b4f94' stroke-width='2' stroke-linejoin='round'/><path d='M5 5 L5 14 L8.5 11 L13.5 11 Z' fill='%235ce1e6' opacity='0.7'/></svg>") 2 2, auto;
+      --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' fill='%235ce1e6' stroke='%230b4f94' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.5' fill='%23ffffff'/></svg>") 12 12, pointer;
     }
 
     * {
@@ -43,9 +43,9 @@
       font-family: 'Nunito', sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 18% 20%, rgba(255,255,255,0.85) 0%, transparent 40%),
-        radial-gradient(circle at 82% 78%, rgba(92,225,230,0.45) 0%, transparent 45%),
-        linear-gradient(160deg, var(--bg-sky-3) 0%, var(--bg-sky-1) 48%, var(--bg-sky-2) 100%);
+        radial-gradient(circle at 15% 18%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 36%),
+        radial-gradient(circle at 85% 82%, rgba(92,225,230,0.55) 0%, rgba(92,225,230,0) 42%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -54,32 +54,48 @@
       position: relative;
     }
 
-    /* Subtle grid & floating sparkles */
+    /* Crisp Grid + Floating Gloss Orbs */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.28) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.28) 1px, transparent 1px);
-      background-size: 22px 22px;
+        linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.34) 1px, transparent 1px);
+      background-size: 20px 20px;
       pointer-events: none;
       z-index: 0;
+    }
+
+    .aero-orb {
+      position: fixed;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(143,209,255,0.25) 60%, rgba(255,255,255,0.5) 100%);
+      border: 1.5px solid rgba(255,255,255,0.8);
+      box-shadow: 0 8px 20px rgba(11, 79, 148, 0.14), inset 0 2px 6px #ffffff;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 6s ease-in-out infinite;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
     }
 
     .bg-sparkle {
       position: fixed;
       color: #ffffff;
-      text-shadow: 0 0 8px #5ce1e6, 0 0 14px #1e88e5;
+      text-shadow: 0 0 8px #5ce1e6, 0 0 14px #1a7fd9;
       pointer-events: none;
       z-index: 0;
-      animation: twinkle 3.2s infinite ease-in-out;
+      animation: twinkle 3s infinite ease-in-out;
       user-select: none;
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.9) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.15) rotate(12deg); }
+      0%, 100% { opacity: 0.4; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.2); }
     }
 
     /* ================= OPENING / BOOT SCREEN ================= */
@@ -87,12 +103,12 @@
       position: fixed;
       inset: 0;
       z-index: 999;
-      background: linear-gradient(165deg, #4da6f2 0%, #9fd8ff 52%, #e6f6ff 100%);
+      background: linear-gradient(160deg, #3294e6 0%, #98d5ff 50%, #e8f7ff 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     #boot-screen.hidden {
@@ -104,33 +120,37 @@
     .boot-box {
       width: 100%;
       max-width: 340px;
-      background: rgba(255, 255, 255, 0.88);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(235,247,255,0.92) 100%);
       border: 2px solid #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 14px 34px rgba(13, 92, 168, 0.28), inset 0 2px 6px #ffffff;
+      border-radius: 20px;
+      box-shadow:
+        0 18px 40px rgba(11, 79, 148, 0.32),
+        0 0 0 1.5px #5da6e3,
+        inset 0 2px 8px #ffffff;
       overflow: hidden;
       text-align: center;
     }
 
     .boot-top {
-      background: linear-gradient(180deg, #58b8ff 0%, #1976d2 52%, #0d5ca8 100%);
+      background: linear-gradient(180deg, #74c7ff 0%, #1d7ed6 50%, #0b4f94 52%, #2994eb 100%);
       color: #fff;
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
-      padding: 7px 12px;
+      padding: 8px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+      border-bottom: 1.5px solid #0b4f94;
     }
 
     .boot-body {
-      padding: 20px 18px;
+      padding: 22px 18px;
     }
 
     .boot-title {
       font-family: 'Pixelify Sans', sans-serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--aero-deep);
       margin-bottom: 4px;
@@ -138,19 +158,19 @@
 
     .boot-sub {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-soft);
       margin-bottom: 14px;
     }
 
     .progress-track {
       width: 100%;
-      height: 16px;
-      background: #e1f2ff;
-      border: 1.5px solid #86c3f5;
+      height: 17px;
+      background: #d8eeff;
+      border: 1.5px solid #6ab0e8;
       border-radius: 999px;
       padding: 2px;
-      box-shadow: inset 0 2px 4px rgba(13, 92, 168, 0.18);
-      margin-bottom: 14px;
+      box-shadow: inset 0 2px 5px rgba(11, 79, 148, 0.22);
+      margin-bottom: 15px;
       overflow: hidden;
     }
 
@@ -158,8 +178,8 @@
       height: 100%;
       width: 0%;
       border-radius: 999px;
-      background: linear-gradient(180deg, #a6f2ff 0%, #2998ff 50%, #0e6bc9 100%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.8);
+      background: linear-gradient(180deg, #b8f6ff 0%, #2b99f5 49%, #0d66bd 51%, #4cb2ff 100%);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.9);
       transition: width 0.12s linear;
     }
 
@@ -170,14 +190,16 @@
       gap: 5px;
       padding: 6px 18px;
       border-radius: 999px;
-      border: 1.5px solid #2b82d9;
-      background: linear-gradient(180deg, #ffffff 0%, #bce3ff 48%, #63b8ff 52%, #bfe5ff 100%);
-      color: #0b4885;
+      border: 1.5px solid #1e73c7;
+      background: linear-gradient(180deg, #ffffff 0%, #c4e7ff 48%, #63b8ff 51%, #cbeaff 100%);
+      color: #09417a;
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.22), inset 0 1.5px 1px #ffffff;
+      box-shadow:
+        0 4px 10px rgba(11, 79, 148, 0.24),
+        inset 0 1.5px 1px #ffffff;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
@@ -195,44 +217,45 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 600px;
-      background: rgba(246, 252, 255, 0.92);
-      border: 2px solid #ffffff;
-      border-radius: 20px;
+      max-width: 610px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(235,247,255,0.92) 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 22px;
       box-shadow:
-        0 18px 42px rgba(13, 92, 168, 0.28),
-        0 0 0 1.5px #7ab8eb,
-        inset 0 2px 8px #ffffff;
+        0 22px 48px rgba(11, 79, 148, 0.32),
+        0 0 0 2px #5da6e3,
+        inset 0 3px 10px #ffffff;
       overflow: hidden;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
     }
 
-    /* Sliced Cyber Top Banner */
+    /* High-Gloss Sliced Cyber Banner */
     .top-banner {
       position: relative;
-      height: 76px;
+      height: 78px;
       background:
-        radial-gradient(circle at 85% 25%, rgba(255,255,255,0.95) 0%, rgba(168,225,255,0.4) 35%, transparent 65%),
-        linear-gradient(125deg, #0d5ca8 0%, #2490eb 48%, #7cd4ff 100%);
-      border-bottom: 2px solid #7ab8eb;
-      padding: 10px 14px;
+        radial-gradient(circle at 82% 20%, rgba(255,255,255,0.95) 0%, rgba(168,225,255,0.45) 35%, transparent 65%),
+        linear-gradient(180deg, #6cc2ff 0%, #1d82db 49%, #0c58a3 51%, #389ef0 100%);
+      border-bottom: 2px solid #5da6e3;
+      padding: 10px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.75);
     }
 
-    /* Diagonal cyber slice overlay */
     .top-banner::after {
       content: "";
       position: absolute;
       top: 0;
-      right: -25px;
-      width: 210px;
+      right: -28px;
+      width: 215px;
       height: 100%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(212,240,255,0.55) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(207,238,255,0.68) 100%);
       transform: skewX(-28deg);
-      border-left: 2px solid #ffffff;
+      border-left: 2.5px solid #ffffff;
+      box-shadow: -4px 0 12px rgba(11, 79, 148, 0.2);
       pointer-events: none;
     }
 
@@ -246,25 +269,25 @@
 
     .site-title {
       font-family: 'Pixelify Sans', sans-serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 2px 0 #0a4987, 0 0 10px rgba(255,255,255,0.65);
+      text-shadow: 0 2px 0 #09417a, 0 0 12px rgba(255,255,255,0.75);
       letter-spacing: 0.5px;
     }
 
     .win-dots {
       display: flex;
-      gap: 5px;
+      gap: 6px;
     }
 
     .win-dot {
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
-      border: 1.5px solid #4c95d4;
-      background: linear-gradient(180deg, #ffffff 0%, #9cd4ff 60%, #4da6f2 100%);
-      box-shadow: inset 0 1px 1px #fff;
+      border: 1.5px solid #2b7bc4;
+      background: linear-gradient(180deg, #ffffff 0%, #9cd4ff 50%, #3a96e8 100%);
+      box-shadow: 0 1px 3px rgba(11, 79, 148, 0.25), inset 0 1px 1px #fff;
     }
 
     .banner-row-bot {
@@ -275,29 +298,31 @@
       align-items: center;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      color: #e9f7ff;
-      text-shadow: 0 1px 2px rgba(10, 73, 135, 0.7);
+      color: #eef9ff;
+      text-shadow: 0 1px 2px rgba(9, 65, 122, 0.8);
     }
 
     .credit-tag {
-      color: #0d5ca8;
+      color: #0b4f94;
       text-shadow: none;
-      background: rgba(255,255,255,0.75);
-      padding: 1px 7px;
+      background: linear-gradient(180deg, #ffffff, #d9efff);
+      padding: 2px 9px;
       border-radius: 999px;
-      border: 1px solid #8ec8f5;
+      border: 1px solid #6ab0e8;
+      box-shadow: 0 2px 4px rgba(11, 79, 148, 0.15);
     }
 
-    /* Nav Tabs + Mini Player Row */
+    /* Nav Tabs + SFX Pill Row */
     .nav-bar {
-      background: linear-gradient(180deg, #ffffff 0%, #e1f2ff 100%);
-      border-bottom: 1.5px solid #96cbf5;
-      padding: 8px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #d9eeff 100%);
+      border-bottom: 1.5px solid #7ab8eb;
+      padding: 8px 13px;
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
       justify-content: space-between;
+      box-shadow: inset 0 1px 0 #ffffff;
     }
 
     .tab-group {
@@ -308,49 +333,48 @@
     .tab-pill {
       padding: 5px 16px;
       border-radius: 999px;
-      border: 1.5px solid #6baee6;
-      background: linear-gradient(180deg, #ffffff 0%, #e4f3ff 49%, #c5e5ff 51%, #eef8ff 100%);
-      color: #2c6296;
+      border: 1.5px solid #59a3e0;
+      background: linear-gradient(180deg, #ffffff 0%, #e3f3ff 48%, #b8deff 51%, #eaf6ff 100%);
+      color: #1f588f;
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
       font-weight: 700;
-      box-shadow: 0 2px 4px rgba(13, 92, 168, 0.12), inset 0 1px 0 #ffffff;
+      box-shadow: 0 2px 5px rgba(11, 79, 148, 0.15), inset 0 1px 0 #ffffff;
       transition: all 0.15s ease;
     }
 
     .tab-pill:hover {
-      border-color: #2182db;
+      border-color: #1877cf;
       transform: translateY(-1px);
     }
 
     .tab-pill.active {
-      border-color: #0d5ca8;
-      background: linear-gradient(180deg, #9ce0ff 0%, #2693f2 49%, #0d68c4 51%, #57b8ff 100%);
+      border-color: #0b4f94;
+      background: linear-gradient(180deg, #a6e3ff 0%, #2490eb 48%, #0c62b8 51%, #54b5ff 100%);
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(7, 48, 92, 0.65);
-      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.28), inset 0 1px 1px rgba(255,255,255,0.85);
+      text-shadow: 0 1px 2px rgba(7, 48, 92, 0.75);
+      box-shadow: 0 3px 9px rgba(11, 79, 148, 0.32), inset 0 1.5px 1px rgba(255,255,255,0.9);
     }
 
-    /* Mini MP3 Box */
-    .mini-player {
-      display: flex;
+    /* SFX Toggle Pill (replaces MP3 player) */
+    .sfx-pill {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: #ffffff;
-      border: 1.5px solid #8ec8f5;
-      border-radius: 10px;
-      padding: 3px 9px;
+      gap: 6px;
+      background: linear-gradient(180deg, #ffffff 0%, #d8eeff 100%);
+      border: 1.5px solid #6ab0e8;
+      border-radius: 999px;
+      padding: 4px 11px;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      color: #1f5c96;
-      box-shadow: inset 0 1px 3px rgba(13, 92, 168, 0.12);
+      font-weight: 700;
+      color: #125494;
+      box-shadow: 0 2px 5px rgba(11, 79, 148, 0.14), inset 0 1px 0 #fff;
     }
 
-    .player-controls {
-      display: flex;
-      gap: 4px;
-      color: #1976d2;
-      font-weight: 700;
+    .sfx-pill.muted {
+      opacity: 0.6;
+      color: #5c7d9e;
     }
 
     /* Sub-status ribbon */
@@ -359,26 +383,17 @@
         -45deg,
         #eaf6ff,
         #eaf6ff 6px,
-        #dff0ff 6px,
-        #dff0ff 12px
+        #dcf0ff 6px,
+        #dcf0ff 12px
       );
-      border-bottom: 1.5px solid #a7d4f7;
+      border-bottom: 1.5px solid #8ec8f5;
       padding: 5px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      color: #27649e;
-    }
-
-    .viewing-pill {
-      background: linear-gradient(180deg, #3ba1f7 0%, #1167bf 100%);
-      color: #fff;
-      padding: 2px 10px;
-      border-radius: 999px;
-      border: 1px solid #0b4a8c;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+      color: #1e5b94;
     }
 
     /* ================= CONTENT AREA ================= */
@@ -400,36 +415,40 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Top Profile + About Split */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
+    /* Glossy Card Depth */
     .aero-card {
-      background: #ffffff;
-      border: 1.5px solid #8ec8f5;
-      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4faff 100%);
+      border: 1.5px solid #75b7ed;
+      border-radius: 15px;
       padding: 9px;
-      box-shadow: 0 3px 10px rgba(25, 118, 210, 0.08), inset 0 1px 0 #ffffff;
+      box-shadow:
+        0 4px 12px rgba(11, 79, 148, 0.12),
+        inset 0 2px 0 #ffffff,
+        inset 0 -2px 6px rgba(168, 216, 255, 0.35);
     }
 
     .card-header-pill {
-      background: linear-gradient(180deg, #ffffff 0%, #d9eeff 50%, #b5ddff 100%);
-      border: 1px solid #7ab8eb;
+      background: linear-gradient(180deg, #ffffff 0%, #d4ecff 49%, #add8ff 51%, #dcf0ff 100%);
+      border: 1px solid #6ab0e8;
       border-radius: 999px;
       padding: 3px 10px;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       font-weight: 700;
-      color: #135494;
+      color: #0e4c8a;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: inset 0 1px 0 #fff;
+      box-shadow: 0 1px 3px rgba(11, 79, 148, 0.1), inset 0 1px 0 #fff;
+    }
+
+    /* Top Profile + About Split */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 10px;
+      margin-bottom: 9px;
     }
 
     .profile-inner {
@@ -439,18 +458,17 @@
     }
 
     .avatar-frame {
-      width: 76px;
-      height: 76px;
+      width: 78px;
+      height: 78px;
       flex-shrink: 0;
-      border-radius: 12px;
-      border: 2px solid #59aee8;
-      background: linear-gradient(135deg, #d6eeff, #ffffff);
+      border-radius: 13px;
+      border: 2px solid #3c98e8;
+      background: linear-gradient(135deg, #cde9ff, #ffffff);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(13, 92, 168, 0.16);
-      position: relative;
+      box-shadow: 0 4px 10px rgba(11, 79, 148, 0.2), inset 0 1px 2px #fff;
     }
 
     .avatar-frame img {
@@ -459,36 +477,27 @@
       object-fit: cover;
     }
 
-    .img-placeholder {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      color: #5a8ec2;
-      text-align: center;
-      padding: 4px;
-      line-height: 1.3;
-    }
-
     .info-list {
       font-size: 11.5px;
-      line-height: 1.45;
+      line-height: 1.48;
       color: var(--text-main);
     }
 
     .info-list span {
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #1976d2;
+      color: #156ec4;
     }
 
     .online-strip {
       margin-top: 8px;
-      background: #eef9f1;
-      border: 1px solid #9be0b0;
-      border-radius: 8px;
+      background: linear-gradient(180deg, #f3fcf6, #dff7e7);
+      border: 1px solid #8ad6a3;
+      border-radius: 9px;
       padding: 3px 8px;
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #1f7a3d;
+      color: #1a6e36;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -505,29 +514,87 @@
     }
 
     .about-scroll {
-      height: 92px;
+      height: 94px;
       overflow-y: auto;
       font-size: 12px;
       line-height: 1.48;
-      color: #294c70;
-      background: #f5fbff;
-      border: 1px solid #cbe6fc;
-      border-radius: 9px;
+      color: #24476b;
+      background: #f2f9ff;
+      border: 1px solid #b5ddff;
+      border-radius: 10px;
       padding: 7px 9px;
+      box-shadow: inset 0 1px 4px rgba(11, 79, 148, 0.08);
     }
 
-    /* Diagonal Hatch Divider */
-    .hatch-divider {
-      height: 8px;
-      margin: 8px 0;
-      background: repeating-linear-gradient(
-        -55deg,
-        #96cbf5,
-        #96cbf5 2px,
-        transparent 2px,
-        transparent 6px
-      );
-      opacity: 0.75;
+    /* ================= BLINKIE CAROUSEL STRIP ================= */
+    .carousel-bar {
+      background: linear-gradient(180deg, #ffffff 0%, #e3f3ff 100%);
+      border: 1.5px solid #75b7ed;
+      border-radius: 13px;
+      padding: 6px 10px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 8px rgba(11, 79, 148, 0.1), inset 0 1px 0 #fff;
+    }
+
+    .car-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid #4899de;
+      background: linear-gradient(180deg, #ffffff 0%, #bfe3ff 50%, #78c2ff 100%);
+      color: #0b4f94;
+      font-family: 'Silkscreen', monospace;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(11, 79, 148, 0.16), inset 0 1px 0 #fff;
+    }
+
+    .car-arrow:hover {
+      filter: brightness(1.06);
+    }
+
+    .car-track {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 26px;
+      overflow: hidden;
+    }
+
+    .car-slide {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      animation: fadeSlide 0.2s ease;
+    }
+
+    .car-slide.active {
+      display: flex;
+    }
+
+    .car-slide img {
+      max-height: 26px;
+      border-radius: 4px;
+      border: 1px solid #75b7ed;
+      box-shadow: 0 1px 4px rgba(11, 79, 148, 0.15);
+    }
+
+    .car-counter {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      color: #3a73ab;
+      flex-shrink: 0;
     }
 
     /* ================= 4-BOX 2x2 BENTO GRID ================= */
@@ -542,122 +609,148 @@
       font-size: 10px;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(180deg, #54b4ff 0%, #1772cc 100%);
+      background: linear-gradient(180deg, #69c0ff 0%, #1d80d9 49%, #0e63b8 51%, #389ef0 100%);
       padding: 3px 9px;
       border-radius: 8px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-shadow: 0 1px 1px rgba(0,0,0,0.25);
+      text-shadow: 0 1px 2px rgba(7, 45, 84, 0.55);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
     }
 
     .mini-box-title.alt {
-      background: linear-gradient(180deg, #7cd4ff 0%, #2b8be0 100%);
+      background: linear-gradient(180deg, #87d6ff 0%, #3194e8 49%, #1973c7 51%, #57b5ff 100%);
     }
 
     .compact-list {
       list-style: none;
       font-size: 11.5px;
-      line-height: 1.5;
-      color: #26486b;
+      line-height: 1.52;
+      color: #214366;
     }
 
     .compact-list li::before {
       content: "☆ ";
-      color: #2693f2;
+      color: #1d80d9;
       font-weight: bold;
     }
 
     .compact-list.dislike li::before {
       content: "× ";
-      color: #5a8ec2;
+      color: #5387ba;
     }
 
-    /* Stat / Currently Bars */
-    .stat-row {
-      margin-bottom: 6px;
-      font-size: 11px;
-    }
-
-    .stat-label {
+    /* ================= STATUS DIALS ================= */
+    .dials-wrap {
       display: flex;
-      justify-content: space-between;
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      color: #1f5c96;
-      margin-bottom: 2px;
-    }
-
-    .stat-bar {
-      height: 9px;
-      background: #e1f2ff;
-      border: 1px solid #8ec8f5;
-      border-radius: 999px;
-      padding: 1px;
-      overflow: hidden;
-    }
-
-    .stat-bar > div {
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #9ef4ff 0%, #2196f3 100%);
-    }
-
-    /* Stamp / Blinkie Wall */
-    .stamp-wall {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
+      justify-content: space-around;
       align-items: center;
-      justify-content: center;
-      padding-top: 2px;
+      padding: 4px 0 2px;
+      gap: 6px;
     }
 
-    .blinkie-slot {
-      width: 118px;
-      height: 18px;
-      border-radius: 4px;
-      border: 1px solid #6baee6;
-      background: linear-gradient(90deg, #1b78d4, #63c5ff, #1b78d4);
-      background-size: 200% 100%;
-      animation: blinkieShift 2.5s linear infinite;
-      color: #ffffff;
+    .dial-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Change --deg on any .dial-knob in HTML to set its default position (-135deg = low, 0deg = mid, 135deg = max) */
+    .dial-knob {
+      --deg: 45deg;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid #2b7bc4;
+      background:
+        radial-gradient(circle at 35% 30%, #ffffff 0%, #cbe8ff 55%, #79bff7 100%);
+      box-shadow:
+        0 4px 8px rgba(11, 79, 148, 0.22),
+        inset 0 2px 3px #ffffff,
+        inset 0 -2px 4px rgba(11, 79, 148, 0.25);
+      position: relative;
+      transform: rotate(var(--deg));
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .dial-knob::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #0b4f94, #2994eb);
+      box-shadow: 0 0 4px rgba(92, 225, 230, 0.9);
+    }
+
+    .dial-name {
+      font-family: 'Silkscreen', monospace;
+      font-size: 9px;
+      font-weight: 700;
+      color: #145494;
+    }
+
+    .dial-val {
       font-family: 'Silkscreen', monospace;
       font-size: 8.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-shadow: 0 1px 1px #083b6e;
-      overflow: hidden;
+      color: #4877a6;
+      background: #e3f3ff;
+      border: 1px solid #96cbf5;
+      border-radius: 999px;
+      padding: 0 5px;
     }
 
-    .stamp-88x31 {
-      width: 78px;
-      height: 26px;
-      border-radius: 4px;
-      border: 1px solid #6baee6;
-      background: linear-gradient(180deg, #ffffff 0%, #c7e7ff 100%);
-      color: #0d5ca8;
+    /* ================= MINI CALENDAR ================= */
+    .mini-cal {
       font-family: 'Silkscreen', monospace;
-      font-size: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 8.5px;
       text-align: center;
-      line-height: 1.1;
-      overflow: hidden;
     }
 
-    .blinkie-slot img, .stamp-88x31 img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .cal-month {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #0e5296;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 4px;
     }
 
-    @keyframes blinkieShift {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+    }
+
+    .cal-head {
+      color: #3c7bb8;
+      font-weight: 700;
+      padding-bottom: 2px;
+    }
+
+    .cal-day {
+      padding: 2px 0;
+      border-radius: 4px;
+      color: #29527a;
+      background: #f0f8ff;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+    }
+
+    .cal-day.today {
+      background: linear-gradient(180deg, #6cc2ff, #1672c7);
+      color: #ffffff;
+      font-weight: 700;
+      box-shadow: 0 1px 4px rgba(11, 79, 148, 0.35);
     }
 
     /* ================= GALLERY TAB ================= */
@@ -668,25 +761,26 @@
     }
 
     .gal-item {
-      background: #ffffff;
-      border: 1.5px solid #8ec8f5;
-      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff, #f2f9ff);
+      border: 1.5px solid #75b7ed;
+      border-radius: 15px;
       padding: 7px;
       text-align: center;
+      box-shadow: 0 4px 10px rgba(11, 79, 148, 0.1), inset 0 1px 0 #fff;
       transition: transform 0.15s ease;
     }
 
     .gal-item:hover {
       transform: translateY(-2px);
-      border-color: #2196f3;
+      border-color: #1d80d9;
     }
 
     .gal-img-box {
       width: 100%;
-      height: 115px;
-      border-radius: 10px;
-      border: 1px solid #b5ddff;
-      background: linear-gradient(135deg, #e3f3ff, #ffffff);
+      height: 118px;
+      border-radius: 11px;
+      border: 1.5px solid #96cbf5;
+      background: #e3f3ff;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -703,7 +797,7 @@
     .gal-caption {
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #27649e;
+      color: #1e5b94;
     }
 
     /* ================= FRIENDS TAB ================= */
@@ -714,27 +808,28 @@
     }
 
     .friend-card {
-      background: #ffffff;
-      border: 1.5px solid #8ec8f5;
-      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff, #f2f9ff);
+      border: 1.5px solid #75b7ed;
+      border-radius: 15px;
       padding: 8px 10px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 2px 6px rgba(13, 92, 168, 0.07);
+      box-shadow: 0 3px 9px rgba(11, 79, 148, 0.1), inset 0 1px 0 #fff;
     }
 
     .friend-icon {
       width: 54px;
       height: 54px;
       flex-shrink: 0;
-      border-radius: 11px;
-      border: 1.5px solid #59aee8;
+      border-radius: 12px;
+      border: 1.5px solid #3c98e8;
       background: #e3f3ff;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 2px 6px rgba(11, 79, 148, 0.15);
     }
 
     .friend-icon img {
@@ -759,35 +854,36 @@
       font-family: 'Pixelify Sans', sans-serif;
       font-size: 15px;
       font-weight: 700;
-      color: #0d5ca8;
+      color: #0b4f94;
     }
 
     .friend-tag {
       font-family: 'Silkscreen', monospace;
       font-size: 8.5px;
-      background: #dff1ff;
-      border: 1px solid #8ec8f5;
-      color: #1976d2;
-      padding: 1px 6px;
+      background: linear-gradient(180deg, #ffffff, #d4ecff);
+      border: 1px solid #75b7ed;
+      color: #156ec4;
+      padding: 1px 7px;
       border-radius: 999px;
     }
 
     .friend-desc {
       font-size: 11.5px;
-      color: #46688a;
+      color: #41658a;
       line-height: 1.35;
     }
 
     /* Bottom Footer Bar */
     .bottom-bar {
-      background: linear-gradient(180deg, #e1f2ff 0%, #b9e0ff 100%);
-      border-top: 1.5px solid #8ec8f5;
+      background: linear-gradient(180deg, #e1f2ff 0%, #add8ff 100%);
+      border-top: 1.5px solid #75b7ed;
       padding: 7px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 6px;
+      box-shadow: inset 0 1px 0 #ffffff;
     }
 
     .social-pills {
@@ -799,31 +895,31 @@
     .mini-link {
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #0d5ca8;
-      background: #ffffff;
-      border: 1px solid #6baee6;
+      color: #0b4f94;
+      background: linear-gradient(180deg, #ffffff, #d9efff);
+      border: 1px solid #59a3e0;
       border-radius: 999px;
-      padding: 2px 9px;
+      padding: 2px 10px;
       text-decoration: none;
-      box-shadow: inset 0 1px 0 #fff;
+      box-shadow: 0 1px 3px rgba(11, 79, 148, 0.12), inset 0 1px 0 #fff;
     }
 
     .mini-link:hover {
-      background: #1e88e5;
+      background: linear-gradient(180deg, #54b5ff, #156ec4);
       color: #ffffff;
     }
 
     .watermark {
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #3a6fa3;
+      color: #2b6299;
     }
 
     /* Lightbox Modal */
     #lightbox {
       position: fixed;
       inset: 0;
-      background: rgba(13, 55, 99, 0.72);
+      background: rgba(9, 45, 84, 0.75);
       display: none;
       align-items: center;
       justify-content: center;
@@ -838,9 +934,9 @@
     #lightbox img {
       max-width: 90%;
       max-height: 80vh;
-      border-radius: 14px;
+      border-radius: 16px;
       border: 3px solid #ffffff;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 12px 34px rgba(0,0,0,0.45);
     }
 
     @media (max-width: 520px) {
@@ -855,11 +951,13 @@
 </head>
 <body>
 
-  <!-- Floating background sparkles -->
-  <div class="bg-sparkle" style="top: 8%; left: 10%; font-size: 18px;">✦</div>
-  <div class="bg-sparkle" style="top: 18%; right: 12%; font-size: 14px; animation-delay: 0.8s;">☆</div>
-  <div class="bg-sparkle" style="bottom: 14%; left: 14%; font-size: 15px; animation-delay: 1.5s;">✧</div>
-  <div class="bg-sparkle" style="bottom: 10%; right: 9%; font-size: 20px; animation-delay: 2.1s;">✦</div>
+  <!-- Floating Gloss Orbs & Sparkles -->
+  <div class="aero-orb" style="width: 68px; height: 68px; top: 8%; left: 6%;"></div>
+  <div class="aero-orb" style="width: 44px; height: 44px; bottom: 12%; right: 7%; animation-delay: 1.8s;"></div>
+  <div class="bg-sparkle" style="top: 10%; left: 14%; font-size: 18px;">✦</div>
+  <div class="bg-sparkle" style="top: 18%; right: 11%; font-size: 14px; animation-delay: 0.8s;">☆</div>
+  <div class="bg-sparkle" style="bottom: 15%; left: 12%; font-size: 15px; animation-delay: 1.5s;">✧</div>
+  <div class="bg-sparkle" style="bottom: 9%; right: 13%; font-size: 20px; animation-delay: 2.1s;">✦</div>
 
   <!-- ================= OPENING / BOOT SCREEN ================= -->
   <div id="boot-screen">
@@ -900,7 +998,7 @@
       </div>
     </div>
 
-    <!-- Navigation Tabs + Mini Player -->
+    <!-- Navigation Tabs + SFX Toggle -->
     <div class="nav-bar">
       <div class="tab-group">
         <button class="tab-pill active clickable" data-tab="home">HOME</button>
@@ -908,14 +1006,9 @@
         <button class="tab-pill clickable" data-tab="friends">FRIENDS</button>
       </div>
 
-      <div class="mini-player clickable" id="player-toggle" title="click to toggle">
-        <span id="track-text">♪ track_01.mp3</span>
-        <div class="player-controls">
-          <span>◄</span>
-          <span id="play-icon">❚❚</span>
-          <span>►</span>
-        </div>
-      </div>
+      <button class="sfx-pill clickable" id="sfx-toggle" title="toggle click sound effects">
+        <span id="sfx-label">SFX: ON ✧</span>
+      </button>
     </div>
 
     <!-- Sub-status Ribbon -->
@@ -940,9 +1033,7 @@
             </div>
             <div class="profile-inner">
               <div class="avatar-frame">
-                <!-- Replace src with your image path e.g. image/avatar.png -->
-                <img src="image/avatar.png" alt="avatar" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                <div class="img-placeholder" style="display:none;">image/<br>avatar.png</div>
+                <img src="image/677cd7cb793c1fd2eed66285d8d6963c.jpg" alt="avatar" />
               </div>
               <div class="info-list">
                 <div><span>NAME:</span> your name</div>
@@ -970,7 +1061,24 @@
           </div>
         </div>
 
-        <div class="hatch-divider"></div>
+        <!-- BLINKIE CAROUSEL -->
+        <div class="carousel-bar">
+          <button class="car-arrow clickable" id="car-prev" title="previous">◀</button>
+          <div class="car-track">
+            <!-- Slide 1 -->
+            <div class="car-slide active">
+              <img src="image/59pk38.gif" alt="blinkie 1" />
+              <img src="image/tumblr_710f57b01d8d8035e1f14d95b0e3922a_d8295b66_75.gif" alt="mini gif 1" />
+            </div>
+            <!-- Slide 2 -->
+            <div class="car-slide">
+              <img src="image/b9lhd4.gif" alt="blinkie 2" />
+              <img src="image/tumblr_ef2009d1b59c4f2a6ed9611a69541621_2059f5fb_75.gif" alt="mini gif 2" />
+            </div>
+          </div>
+          <span class="car-counter" id="car-count">1/2</span>
+          <button class="car-arrow clickable" id="car-next" title="next">▶</button>
+        </div>
 
         <!-- 4-BOX 2x2 GRID UNDERNEATH -->
         <div class="bento-four">
@@ -1003,38 +1111,43 @@
             </ul>
           </div>
 
-          <!-- Box 3: Status / Currently -->
+          <!-- Box 3: Status Dials (click to spin or edit --deg in HTML!) -->
           <div class="aero-card">
             <div class="mini-box-title alt">
-              <span>STATUS ✧</span>
-              <span>100%</span>
+              <span>STATUS DIALS ✧</span>
+              <span>CLICK</span>
             </div>
-            <div class="stat-row">
-              <div class="stat-label"><span>ENERGY</span><span>75%</span></div>
-              <div class="stat-bar"><div style="width: 75%;"></div></div>
-            </div>
-            <div class="stat-row">
-              <div class="stat-label"><span>SOCIAL</span><span>40%</span></div>
-              <div class="stat-bar"><div style="width: 40%;"></div></div>
-            </div>
-            <div class="stat-row" style="margin-bottom:0;">
-              <div class="stat-label"><span>MOOD</span><span>chill ( ˙꒳˙ )</span></div>
-              <div class="stat-bar"><div style="width: 90%;"></div></div>
+            <div class="dials-wrap">
+              <div class="dial-unit clickable" onclick="spinDial(this)">
+                <div class="dial-knob" style="--deg: 55deg;" data-step="2"></div>
+                <span class="dial-name">ENERGY</span>
+                <span class="dial-val">75%</span>
+              </div>
+              <div class="dial-unit clickable" onclick="spinDial(this)">
+                <div class="dial-knob" style="--deg: -35deg;" data-step="1"></div>
+                <span class="dial-name">SOCIAL</span>
+                <span class="dial-val">40%</span>
+              </div>
+              <div class="dial-unit clickable" onclick="spinDial(this)">
+                <div class="dial-knob" style="--deg: 110deg;" data-step="3"></div>
+                <span class="dial-name">MOOD</span>
+                <span class="dial-val">95%</span>
+              </div>
             </div>
           </div>
 
-          <!-- Box 4: Stamp / Blinkie Wall -->
+          <!-- Box 4: Mini Calendar -->
           <div class="aero-card">
             <div class="mini-box-title">
-              <span>STAMPS / BLINKIES ☆</span>
-              <span>✦</span>
+              <span>CALENDAR ☆</span>
+              <span id="cal-year">2026</span>
             </div>
-            <div class="stamp-wall">
-              <!-- Swap these with <img src="image/blinkie1.gif"> or <img src="image/stamp1.png"> -->
-              <div class="blinkie-slot">☆ cyber angel ☆</div>
-              <div class="stamp-88x31">aero<br>user ✧</div>
-              <div class="stamp-88x31">2000s<br>web ☆</div>
-              <div class="blinkie-slot">✧ i &lt;3 blue ✧</div>
+            <div class="mini-cal">
+              <div class="cal-month">
+                <span id="cal-month-name">DECEMBER</span>
+                <span>( ˙꒳˙ )</span>
+              </div>
+              <div class="cal-grid" id="cal-grid"></div>
             </div>
           </div>
 
@@ -1050,32 +1163,28 @@
         <div class="gallery-grid">
           <div class="gal-item clickable" onclick="openZoom(this)">
             <div class="gal-img-box">
-              <img src="image/gal1.png" alt="gal 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">image/gal1.png<br>☆</div>
+              <img src="image/677cd7cb793c1fd2eed66285d8d6963c.jpg" alt="gal 1" />
             </div>
             <div class="gal-caption">01 // caption here</div>
           </div>
 
           <div class="gal-item clickable" onclick="openZoom(this)">
             <div class="gal-img-box">
-              <img src="image/gal2.png" alt="gal 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">image/gal2.png<br>✧</div>
+              <img src="image/81a6c79cd32ff1e6137160f2b1ab8bf0.jpg" alt="gal 2" />
             </div>
             <div class="gal-caption">02 // caption here</div>
           </div>
 
           <div class="gal-item clickable" onclick="openZoom(this)">
             <div class="gal-img-box">
-              <img src="image/gal3.png" alt="gal 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">image/gal3.png<br>☆</div>
+              <img src="image/b5558eef6e9109ad19e0a80d0719c6c8.jpg" alt="gal 3" />
             </div>
             <div class="gal-caption">03 // caption here</div>
           </div>
 
           <div class="gal-item clickable" onclick="openZoom(this)">
             <div class="gal-img-box">
-              <img src="image/gal4.png" alt="gal 4" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">image/gal4.png<br>✧</div>
+              <img src="image/da757d0226764f220596e2a390838e54.jpg" alt="gal 4" />
             </div>
             <div class="gal-caption">04 // caption here</div>
           </div>
@@ -1093,8 +1202,7 @@
           <!-- Friend 1 -->
           <div class="friend-card">
             <div class="friend-icon">
-              <img src="image/friend1.png" alt="friend 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">friend1<br>.png</div>
+              <img src="image/81a6c79cd32ff1e6137160f2b1ab8bf0.jpg" alt="friend 1" />
             </div>
             <div class="friend-info">
               <div class="friend-top">
@@ -1109,8 +1217,7 @@
           <!-- Friend 2 -->
           <div class="friend-card">
             <div class="friend-icon">
-              <img src="image/friend2.png" alt="friend 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">friend2<br>.png</div>
+              <img src="image/b5558eef6e9109ad19e0a80d0719c6c8.jpg" alt="friend 2" />
             </div>
             <div class="friend-info">
               <div class="friend-top">
@@ -1125,8 +1232,7 @@
           <!-- Friend 3 -->
           <div class="friend-card">
             <div class="friend-icon">
-              <img src="image/friend3.png" alt="friend 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-              <div class="img-placeholder" style="display:none;">friend3<br>.png</div>
+              <img src="image/da757d0226764f220596e2a390838e54.jpg" alt="friend 3" />
             </div>
             <div class="friend-info">
               <div class="friend-top">
@@ -1162,14 +1268,17 @@
 
   <script>
     // Soft glossy click SFX using Web Audio API
+    let sfxOn = true;
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    function playClick() {
+
+    function playClick(freqStart = 780, freqEnd = 1220) {
+      if (!sfxOn) return;
       if (audioCtx.state === 'suspended') audioCtx.resume();
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(760, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(1180, audioCtx.currentTime + 0.055);
+      osc.frequency.setValueAtTime(freqStart, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freqEnd, audioCtx.currentTime + 0.055);
       gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
       osc.connect(gain);
@@ -1177,6 +1286,16 @@
       osc.start();
       osc.stop(audioCtx.currentTime + 0.065);
     }
+
+    // SFX Toggle Button
+    const sfxToggle = document.getElementById('sfx-toggle');
+    const sfxLabel = document.getElementById('sfx-label');
+    sfxToggle.addEventListener('click', () => {
+      sfxOn = !sfxOn;
+      sfxToggle.classList.toggle('muted', !sfxOn);
+      sfxLabel.textContent = sfxOn ? 'SFX: ON ✧' : 'SFX: OFF';
+      if (sfxOn) playClick(650, 1100);
+    });
 
     // Boot / Opening Loading Bar
     let pct = 0;
@@ -1186,7 +1305,7 @@
     const bootScreen = document.getElementById('boot-screen');
 
     const loadTimer = setInterval(() => {
-      pct += Math.floor(Math.random() * 18) + 10;
+      pct += Math.floor(Math.random() * 18) + 12;
       if (pct >= 100) {
         pct = 100;
         clearInterval(loadTimer);
@@ -1197,10 +1316,10 @@
         bootStatus.textContent = `loading files... ${pct}%`;
       }
       bootBar.style.width = pct + '%';
-    }, 140);
+    }, 130);
 
     enterBtn.addEventListener('click', () => {
-      playClick();
+      playClick(600, 1300);
       bootScreen.classList.add('hidden');
     });
 
@@ -1221,23 +1340,77 @@
       });
     });
 
-    // Fake Mini Player Toggle
-    let playing = true;
-    const playerToggle = document.getElementById('player-toggle');
-    const playIcon = document.getElementById('play-icon');
-    const trackText = document.getElementById('track-text');
+    // Blinkie Carousel
+    const slides = document.querySelectorAll('.car-slide');
+    const carCount = document.getElementById('car-count');
+    let slideIdx = 0;
 
-    playerToggle.addEventListener('click', () => {
-      playClick();
-      playing = !playing;
-      playIcon.textContent = playing ? '❚❚' : '▶';
-      trackText.textContent = playing ? '♪ track_01.mp3' : '♪ paused...';
-    });
+    function updateSlide(dir) {
+      playClick(840, 1160);
+      slides[slideIdx].classList.remove('active');
+      slideIdx = (slideIdx + dir + slides.length) % slides.length;
+      slides[slideIdx].classList.add('active');
+      carCount.textContent = `${slideIdx + 1}/${slides.length}`;
+    }
+
+    document.getElementById('car-prev').addEventListener('click', () => updateSlide(-1));
+    document.getElementById('car-next').addEventListener('click', () => updateSlide(1));
+
+    // Interactive Status Dials (also easy to hardcode via style="--deg: ...;")
+    const dialPresets = [
+      { deg: '-120deg', label: '10%' },
+      { deg: '-35deg', label: '40%' },
+      { deg: '55deg', label: '75%' },
+      { deg: '125deg', label: '100%' }
+    ];
+
+    function spinDial(unit) {
+      playClick(920, 1280);
+      const knob = unit.querySelector('.dial-knob');
+      const valText = unit.querySelector('.dial-val');
+      let step = (parseInt(knob.getAttribute('data-step') || '0', 10) + 1) % dialPresets.length;
+      knob.setAttribute('data-step', step);
+      knob.style.setProperty('--deg', dialPresets[step].deg);
+      valText.textContent = dialPresets[step].label;
+    }
+
+    // Live Mini Calendar
+    (function buildCalendar() {
+      const now = new Date();
+      const months = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+      document.getElementById('cal-month-name').textContent = months[now.getMonth()];
+      document.getElementById('cal-year').textContent = now.getFullYear();
+
+      const grid = document.getElementById('cal-grid');
+      const days = ['S','M','T','W','T','F','S'];
+      days.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'cal-head';
+        el.textContent = d;
+        grid.appendChild(el);
+      });
+
+      const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+      const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-day empty';
+        grid.appendChild(empty);
+      }
+
+      for (let d = 1; d <= totalDays; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day' + (d === now.getDate() ? ' today' : '');
+        cell.textContent = d;
+        grid.appendChild(cell);
+      }
+    })();
 
     // Gallery Lightbox
     function openZoom(el) {
       const img = el.querySelector('img');
-      if (img && img.style.display !== 'none' && img.complete && img.naturalWidth > 0) {
+      if (img) {
         playClick();
         document.getElementById('lightbox-img').src = img.src;
         document.getElementById('lightbox').classList.add('open');
