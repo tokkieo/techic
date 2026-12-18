@@ -8,16 +8,15 @@
     @import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;600;700&family=Silkscreen:wght@400;700&family=Nunito:wght@600;700;800&display=swap');
 
     :root {
-      --bg-top: #2687db;
-      --bg-mid: #82cbff;
-      --bg-bot: #dff4ff;
-      --aero-deep: #084480;
+      --bg-top: #1d7ed4;
+      --bg-mid: #74c4ff;
+      --bg-bot: #dcf3ff;
+      --aero-deep: #073f78;
       --aero-mid: #1675cf;
       --aero-cyan: #5ce1e6;
-      --text-main: #132e4a;
-      --text-soft: #456b91;
-      --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 2 L3 19 L8 14 L12 22 L15 20.5 L11 13 L18 13 Z' fill='%23ffffff' stroke='%23084480' stroke-width='2' stroke-linejoin='round'/><path d='M5 5 L5 14 L8.5 11 L13.5 11 Z' fill='%235ce1e6' opacity='0.75'/></svg>") 2 2, auto;
-      --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' fill='%235ce1e6' stroke='%23084480' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.5' fill='%23ffffff'/></svg>") 12 12, pointer;
+      --text-main: #122d47;
+      --cursor-default: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M3 2 L3 19 L8 14 L12 22 L15 20.5 L11 13 L18 13 Z' fill='%23ffffff' stroke='%23073f78' stroke-width='2' stroke-linejoin='round'/><path d='M5 5 L5 14 L8.5 11 L13.5 11 Z' fill='%235ce1e6' opacity='0.8'/></svg>") 2 2, auto;
+      --cursor-pointer: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path d='M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' fill='%235ce1e6' stroke='%23073f78' stroke-width='1.8' stroke-linejoin='round'/><circle cx='12' cy='12' r='2.5' fill='%23ffffff'/></svg>") 12 12, pointer;
     }
 
     * {
@@ -29,22 +28,17 @@
       cursor: var(--cursor-default);
     }
 
-    *::-webkit-scrollbar {
-      display: none;
-    }
-
-    a, button, .clickable {
-      cursor: var(--cursor-pointer) !important;
-    }
+    *::-webkit-scrollbar { display: none; }
+    a, button, .clickable { cursor: var(--cursor-pointer) !important; }
 
     body {
       min-height: 100vh;
       font-family: 'Nunito', sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 14% 16%, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 38%),
-        radial-gradient(circle at 86% 84%, rgba(92,225,230,0.55) 0%, rgba(92,225,230,0) 44%),
-        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+        radial-gradient(circle at 16% 14%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 36%),
+        radial-gradient(circle at 84% 86%, rgba(92,225,230,0.6) 0%, rgba(92,225,230,0) 44%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -58,8 +52,8 @@
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.34) 1px, transparent 1px);
       background-size: 20px 20px;
       pointer-events: none;
       z-index: 0;
@@ -69,26 +63,25 @@
       position: fixed;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 28% 26%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.25) 26%, rgba(92,225,230,0.22) 65%, rgba(255,255,255,0.75) 100%);
-      border: 1.5px solid rgba(255,255,255,0.88);
-      box-shadow:
-        0 8px 22px rgba(8, 68, 128, 0.16),
-        inset 0 2px 8px rgba(255,255,255,0.95);
+        radial-gradient(circle at 28% 26%, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0.28) 26%, rgba(92,225,230,0.25) 65%, rgba(255,255,255,0.8) 100%);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      box-shadow: 0 8px 22px rgba(7, 63, 120, 0.18), inset 0 2px 8px rgba(255,255,255,0.95);
       pointer-events: none;
       animation: riseBubble linear infinite;
+      z-index: 0;
     }
 
     @keyframes riseBubble {
       0% { transform: translateY(105vh) scale(0.85); opacity: 0; }
-      12% { opacity: 0.85; }
-      88% { opacity: 0.85; }
+      12% { opacity: 0.9; }
+      88% { opacity: 0.9; }
       100% { transform: translateY(-15vh) scale(1.08); opacity: 0; }
     }
 
     .bg-sparkle {
       position: fixed;
       color: #ffffff;
-      text-shadow: 0 0 8px #5ce1e6, 0 0 14px #1675cf;
+      text-shadow: 0 0 8px #5ce1e6, 0 0 16px #1675cf;
       pointer-events: none;
       z-index: 0;
       animation: twinkle 3s infinite ease-in-out;
@@ -97,101 +90,63 @@
 
     @keyframes twinkle {
       0%, 100% { opacity: 0.4; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.2); }
+      50% { opacity: 1; transform: scale(1.22); }
     }
 
-    /* ================= BUBBLE BOOT / OPENING SCREEN ================= */
-    #boot-screen {
+    /* ================= SIMPLE GLOSSY OPEN BUTTON ================= */
+    #entry-overlay {
       position: fixed;
       inset: 0;
       z-index: 999;
-      background:
-        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.65) 0%, rgba(130,203,255,0.25) 55%, rgba(22,117,207,0.55) 100%),
-        linear-gradient(155deg, #2485d8 0%, #86ccff 52%, #e2f5ff 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-      overflow: hidden;
-      transition: opacity 0.42s ease, visibility 0.42s ease;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(255,255,255,0.55) 0%, rgba(116,196,255,0.3) 50%, rgba(21,111,196,0.55) 100%),
+        linear-gradient(155deg, #1d7ed4 0%, #7ec9ff 52%, #dff4ff 100%);
+      backdrop-filter: blur(6px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
-    #boot-screen.hidden {
+    #entry-overlay.hidden {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
 
-    .boot-bubble-shell {
+    .open-orb-btn {
       position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 356px;
-      background:
-        radial-gradient(circle at 22% 14%, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 42%),
-        linear-gradient(180deg, rgba(224,244,255,0.94) 0%, rgba(168,220,255,0.9) 100%);
+      padding: 16px 46px;
+      border-radius: 999px;
       border: 2.5px solid #ffffff;
-      border-radius: 28px;
-      box-shadow:
-        0 20px 46px rgba(8, 68, 128, 0.36),
-        0 0 0 2px #5da6e3,
-        inset 0 3px 12px #ffffff,
-        inset 0 -6px 14px rgba(22, 117, 207, 0.25);
-      overflow: hidden;
-      text-align: center;
-    }
-
-    .boot-top {
-      background: linear-gradient(180deg, #79cbff 0%, #1d80d9 49%, #084785 51%, #2c96f0 100%);
-      color: #fff;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(186,232,255,0.95) 47%, rgba(44,151,240,0.98) 50%, rgba(124,212,255,0.96) 100%);
+      color: #073f78;
       font-family: 'Silkscreen', monospace;
-      font-size: 11px;
-      padding: 8px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
-      border-bottom: 1.5px solid #084785;
-    }
-
-    .boot-body {
-      padding: 22px 20px;
-    }
-
-    .boot-title {
-      font-family: 'Pixelify Sans', sans-serif;
-      font-size: 22px;
+      font-size: 16px;
       font-weight: 700;
-      color: var(--aero-deep);
-      text-shadow: 0 1px 0 #ffffff;
-      margin-bottom: 4px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 1px 0 rgba(255,255,255,0.9);
+      box-shadow:
+        0 14px 36px rgba(7, 63, 120, 0.38),
+        0 0 0 3px rgba(100, 189, 255, 0.55),
+        inset 0 3px 6px #ffffff,
+        inset 0 -4px 10px rgba(7, 63, 120, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
 
-    .boot-sub {
-      font-size: 12px;
-      color: #26527d;
-      margin-bottom: 14px;
+    .open-orb-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 18px 42px rgba(7, 63, 120, 0.44),
+        0 0 22px rgba(92, 225, 230, 0.85),
+        0 0 0 3px #ffffff,
+        inset 0 3px 6px #ffffff;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 18px;
-      background: linear-gradient(180deg, #b8defc, #e6f5ff);
-      border: 1.5px solid #5da6e3;
-      border-radius: 999px;
-      padding: 2px;
-      box-shadow: inset 0 2px 5px rgba(8, 68, 128, 0.25);
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #c6f9ff 0%, #2b99f5 49%, #0d66bd 51%, #57b9ff 100%);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.95);
-      transition: width 0.12s linear;
+    .open-orb-btn:active {
+      transform: scale(0.98) translateY(1px);
     }
 
     .gel-btn {
@@ -199,98 +154,86 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      padding: 6px 18px;
+      padding: 6px 16px;
       border-radius: 999px;
-      border: 1.5px solid #1b6ec2;
+      border: 1.5px solid #1869bd;
       background: linear-gradient(180deg, #ffffff 0%, #c7e8ff 48%, #5eb5ff 51%, #cceaff 100%);
-      color: #083c70;
+      color: #073c70;
       font-family: 'Silkscreen', monospace;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-decoration: none;
-      box-shadow:
-        0 4px 10px rgba(8, 68, 128, 0.25),
-        inset 0 1.5px 1px #ffffff;
+      box-shadow: 0 3px 8px rgba(7, 63, 120, 0.24), inset 0 1.5px 1px #ffffff;
       transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .gel-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
-    }
-
-    .gel-btn:active {
-      transform: translateY(1px);
-    }
+    .gel-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .gel-btn:active { transform: translateY(1px); }
 
     /* ================= OUTER HARDWARE BEZEL WINDOW ================= */
     .outer-bezel {
       position: relative;
       z-index: 2;
       width: 100%;
-      max-width: 635px;
-      padding: 9px;
-      border-radius: 26px;
-      background:
-        linear-gradient(145deg, #ffffff 0%, #a5d6ff 35%, #3d98e8 72%, #b8e1ff 100%);
+      max-width: 640px;
+      padding: 10px;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff 0%, #9fd4ff 32%, #2f8fe6 68%, #bce3ff 100%);
       border: 2px solid #ffffff;
       box-shadow:
-        0 24px 54px rgba(8, 68, 128, 0.38),
-        0 0 0 2px #4d9ee3;
+        0 26px 58px rgba(7, 63, 120, 0.42),
+        0 0 28px rgba(92, 225, 230, 0.35),
+        0 0 0 2px #4496e0,
+        inset 0 2px 6px rgba(255,255,255,0.95);
     }
 
     .window-shell {
       width: 100%;
       background:
-        radial-gradient(circle at 80% 10%, rgba(255,255,255,0.72) 0%, transparent 45%),
-        linear-gradient(180deg, #e5f4ff 0%, #c6e6ff 50%, #dcf1ff 100%);
+        radial-gradient(circle at 80% 8%, rgba(255,255,255,0.78) 0%, transparent 45%),
+        linear-gradient(180deg, #e5f4ff 0%, #c4e5ff 50%, #daf0ff 100%);
       border: 2px solid #ffffff;
-      border-radius: 19px;
-      box-shadow: inset 0 2px 8px #ffffff;
+      border-radius: 20px;
+      box-shadow: inset 0 2px 10px #ffffff;
       overflow: hidden;
     }
 
-    /* Top OS Title Bar with Orbs */
     .os-bar {
-      background: linear-gradient(180deg, #74c7ff 0%, #1c7ed6 49%, #084887 51%, #2d97f0 100%);
-      padding: 6px 12px;
+      background: linear-gradient(180deg, #80ccff 0%, #1c7ed6 48%, #074480 51%, #2d97f0 100%);
+      padding: 6px 13px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1.5px solid #084887;
+      border-bottom: 1.5px solid #074480;
       font-family: 'Silkscreen', monospace;
       font-size: 10.5px;
       color: #ffffff;
       text-shadow: 0 1px 2px rgba(0,0,0,0.45);
     }
 
-    .orb-cluster {
-      display: flex;
-      gap: 5px;
-    }
-
+    .orb-cluster { display: flex; gap: 5px; }
     .orb-btn {
       width: 13px;
       height: 13px;
       border-radius: 50%;
       border: 1.5px solid #ffffff;
-      background: radial-gradient(circle at 30% 30%, #ffffff, #63c5ff 55%, #0c58a3 100%);
-      box-shadow: 0 1px 3px rgba(0,0,0,0.28);
+      background: radial-gradient(circle at 30% 30%, #ffffff, #63c5ff 55%, #0a5299 100%);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
-    /* Sliced Cyber Top Banner */
     .top-banner {
       position: relative;
-      height: 70px;
+      height: 74px;
       background:
         radial-gradient(circle at 82% 20%, rgba(255,255,255,0.95) 0%, rgba(168,225,255,0.45) 35%, transparent 65%),
-        linear-gradient(180deg, #6cc2ff 0%, #1d82db 49%, #0c58a3 51%, #389ef0 100%);
-      border-bottom: 2px solid #5da6e3;
-      padding: 9px 14px;
+        linear-gradient(180deg, #74c7ff 0%, #1c7ed6 48%, #0b539c 51%, #389ef0 100%);
+      border-bottom: 2px solid #59a3e0;
+      padding: 10px 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8);
     }
 
     .top-banner::after {
@@ -298,12 +241,12 @@
       position: absolute;
       top: 0;
       right: -28px;
-      width: 215px;
+      width: 220px;
       height: 100%;
-      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(207,238,255,0.68) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.94) 0%, rgba(207,238,255,0.72) 100%);
       transform: skewX(-28deg);
       border-left: 2.5px solid #ffffff;
-      box-shadow: -4px 0 12px rgba(8, 68, 128, 0.22);
+      box-shadow: -4px 0 14px rgba(7, 63, 120, 0.25);
       pointer-events: none;
     }
 
@@ -311,10 +254,10 @@
       position: relative;
       z-index: 2;
       font-family: 'Pixelify Sans', sans-serif;
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 2px 0 #083c70, 0 0 12px rgba(255,255,255,0.75);
+      text-shadow: 0 2px 0 #073c70, 0 0 14px rgba(255,255,255,0.8);
       letter-spacing: 0.5px;
     }
 
@@ -327,23 +270,22 @@
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       color: #eef9ff;
-      text-shadow: 0 1px 2px rgba(8, 60, 112, 0.85);
+      text-shadow: 0 1px 2px rgba(7, 56, 105, 0.85);
     }
 
     .credit-tag {
-      color: #084480;
+      color: #074480;
       text-shadow: none;
       background: linear-gradient(180deg, #ffffff, #cde8ff);
-      padding: 2px 9px;
+      padding: 2px 10px;
       border-radius: 999px;
       border: 1px solid #6ab0e8;
-      box-shadow: 0 2px 4px rgba(8, 68, 128, 0.16);
+      box-shadow: 0 2px 5px rgba(7, 63, 120, 0.18);
     }
 
-    /* Nav Tabs + SFX Pill Row */
     .nav-bar {
-      background: linear-gradient(180deg, #f3faff 0%, #cde8ff 100%);
-      border-bottom: 1.5px solid #75b7ed;
+      background: linear-gradient(180deg, #f5fbff 0%, #c8e6ff 100%);
+      border-bottom: 1.5px solid #6fb2ea;
       padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
@@ -353,36 +295,29 @@
       box-shadow: inset 0 1px 0 #ffffff;
     }
 
-    .tab-group {
-      display: flex;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .tab-group { display: flex; gap: 5px; flex-wrap: wrap; }
 
     .tab-pill {
       padding: 5px 12px;
       border-radius: 999px;
       border: 1.5px solid #59a3e0;
       background: linear-gradient(180deg, #ffffff 0%, #e1f2ff 48%, #b4dcff 51%, #e8f5ff 100%);
-      color: #1c558c;
+      color: #185187;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       font-weight: 700;
-      box-shadow: 0 2px 5px rgba(8, 68, 128, 0.15), inset 0 1px 0 #ffffff;
+      box-shadow: 0 2px 5px rgba(7, 63, 120, 0.16), inset 0 1px 0 #ffffff;
       transition: all 0.15s ease;
     }
 
-    .tab-pill:hover {
-      border-color: #1877cf;
-      transform: translateY(-1px);
-    }
+    .tab-pill:hover { border-color: #1471c7; transform: translateY(-1px); }
 
     .tab-pill.active {
-      border-color: #084480;
-      background: linear-gradient(180deg, #a6e3ff 0%, #2490eb 48%, #0c62b8 51%, #54b5ff 100%);
+      border-color: #074480;
+      background: linear-gradient(180deg, #b3e8ff 0%, #2490eb 48%, #0a5db0 51%, #54b5ff 100%);
       color: #ffffff;
-      text-shadow: 0 1px 2px rgba(7, 48, 92, 0.75);
-      box-shadow: 0 3px 9px rgba(8, 68, 128, 0.32), inset 0 1.5px 1px rgba(255,255,255,0.9);
+      text-shadow: 0 1px 2px rgba(7, 45, 84, 0.8);
+      box-shadow: 0 3px 10px rgba(7, 63, 120, 0.34), inset 0 1.5px 1px rgba(255,255,255,0.92);
     }
 
     .sfx-pill {
@@ -396,27 +331,23 @@
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
       font-weight: 700;
-      color: #10508f;
-      box-shadow: 0 2px 5px rgba(8, 68, 128, 0.14), inset 0 1px 0 #fff;
+      color: #0f4c8a;
+      box-shadow: 0 2px 5px rgba(7, 63, 120, 0.14), inset 0 1px 0 #fff;
     }
 
-    .sfx-pill.muted {
-      opacity: 0.6;
-      color: #5c7d9e;
-    }
+    .sfx-pill.muted { opacity: 0.58; color: #5c7d9e; }
 
-    /* Sub-status Ribbon with Page Arrows */
     .status-ribbon {
       background:
         repeating-linear-gradient(
           -45deg,
-          rgba(255,255,255,0.45),
-          rgba(255,255,255,0.45) 6px,
+          rgba(255,255,255,0.5),
+          rgba(255,255,255,0.5) 6px,
           rgba(164,218,255,0.35) 6px,
           rgba(164,218,255,0.35) 12px
         ),
-        linear-gradient(90deg, #d7eeff, #eef8ff, #d7eeff);
-      border-bottom: 1.5px solid #7bbdf0;
+        linear-gradient(90deg, #d7eeff, #f0f9ff, #d7eeff);
+      border-bottom: 1.5px solid #75b7ed;
       padding: 5px 12px;
       display: flex;
       justify-content: space-between;
@@ -424,140 +355,106 @@
       gap: 8px;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      color: #18548c;
+      color: #16518a;
     }
 
-    .page-switch {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .page-switch { display: inline-flex; align-items: center; gap: 6px; }
 
     .page-arrow {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      border: 1.5px solid #4294db;
+      border: 1.5px solid #3f91db;
       background: linear-gradient(180deg, #ffffff 0%, #bce2ff 50%, #6ebcff 100%);
-      color: #084480;
+      color: #074480;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 4px rgba(8, 68, 128, 0.18), inset 0 1px 0 #fff;
+      box-shadow: 0 2px 4px rgba(7, 63, 120, 0.2), inset 0 1px 0 #fff;
     }
 
-    .page-arrow:hover {
-      filter: brightness(1.07);
-    }
+    .page-arrow:hover { filter: brightness(1.08); }
 
     /* ================= CONTENT AREA ================= */
-    .content-area {
-      padding: 11px;
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeSlide 0.22s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
+    .content-area { padding: 12px; }
+    .tab-panel { display: none; animation: fadeSlide 0.22s ease; }
+    .tab-panel.active { display: block; }
 
     @keyframes fadeSlide {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Textured Aero Cards with Angled Header Strip */
     .aero-card {
       position: relative;
       background:
-        radial-gradient(circle at 15% 0%, rgba(255,255,255,0.85) 0%, transparent 55%),
-        linear-gradient(180deg, #e7f5ff 0%, #cce8ff 55%, #daf0ff 100%);
-      border: 1.5px solid #6ab0e8;
+        radial-gradient(circle at 15% 0%, rgba(255,255,255,0.9) 0%, transparent 55%),
+        linear-gradient(180deg, #e8f6ff 0%, #cbe8ff 55%, #dcf1ff 100%);
+      border: 1.5px solid #63aae6;
       border-radius: 15px;
-      padding: 9px;
+      padding: 10px;
       box-shadow:
-        0 4px 12px rgba(8, 68, 128, 0.14),
+        0 4px 12px rgba(7, 63, 120, 0.15),
         inset 0 2px 0 #ffffff,
-        inset 0 -2px 6px rgba(22, 117, 207, 0.16);
+        inset 0 -2px 6px rgba(22, 117, 207, 0.18);
       overflow: hidden;
     }
 
     .card-header-pill {
-      background: linear-gradient(180deg, #ffffff 0%, #cce8ff 49%, #9fd2ff 51%, #cde8ff 100%);
-      border: 1px solid #5ea6e3;
+      background: linear-gradient(180deg, #ffffff 0%, #cce8ff 49%, #9ad0ff 51%, #cde8ff 100%);
+      border: 1px solid #59a3e0;
       border-radius: 999px;
       padding: 3px 10px;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
       font-weight: 700;
-      color: #0b4782;
+      color: #09457f;
       margin-bottom: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 1px 3px rgba(8, 68, 128, 0.12), inset 0 1px 0 #fff;
+      box-shadow: 0 1px 3px rgba(7, 63, 120, 0.12), inset 0 1px 0 #fff;
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr 1.15fr;
       gap: 10px;
-      margin-bottom: 9px;
     }
 
-    .profile-inner {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-    }
+    .profile-inner { display: flex; gap: 9px; align-items: center; }
 
     .avatar-frame {
-      width: 78px;
-      height: 78px;
+      width: 82px;
+      height: 82px;
       flex-shrink: 0;
-      border-radius: 13px;
-      border: 2px solid #3591e3;
+      border-radius: 14px;
+      border: 2.5px solid #ffffff;
       background: linear-gradient(135deg, #b8e1ff, #e9f6ff);
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(8, 68, 128, 0.22), inset 0 1px 2px #fff;
+      box-shadow: 0 4px 12px rgba(7, 63, 120, 0.28), 0 0 0 1.5px #3591e3;
     }
 
-    .avatar-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
 
-    .info-list {
-      font-size: 11.5px;
-      line-height: 1.48;
-      color: var(--text-main);
-    }
-
-    .info-list span {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      color: #1266bd;
-    }
+    .info-list { font-size: 11.5px; line-height: 1.5; color: var(--text-main); }
+    .info-list span { font-family: 'Silkscreen', monospace; font-size: 9.5px; color: #1062b5; }
 
     .online-strip {
-      margin-top: 8px;
-      background: linear-gradient(180deg, #e7fff1, #c6f5da);
-      border: 1px solid #76c993;
+      margin-top: 9px;
+      background: linear-gradient(180deg, #e7fff1, #c4f5d9);
+      border: 1px solid #6ec78c;
       border-radius: 9px;
       padding: 3px 8px;
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #166330;
+      color: #145e2d;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -574,14 +471,13 @@
       margin-right: 4px;
     }
 
-    /* Checkerboard/grid sub-box inspired by reference cards */
     .about-scroll {
-      height: 94px;
+      height: 102px;
       overflow-y: auto;
       font-size: 12px;
-      line-height: 1.48;
-      color: #1c3f61;
-      background-color: rgba(255, 255, 255, 0.72);
+      line-height: 1.5;
+      color: #1a3d5f;
+      background-color: rgba(255, 255, 255, 0.76);
       background-image:
         linear-gradient(45deg, rgba(130, 198, 252, 0.16) 25%, transparent 25%),
         linear-gradient(-45deg, rgba(130, 198, 252, 0.16) 25%, transparent 25%),
@@ -589,55 +485,13 @@
         linear-gradient(-45deg, transparent 75%, rgba(130, 198, 252, 0.16) 75%);
       background-size: 12px 12px;
       background-position: 0 0, 0 6px, 6px -6px, -6px 0;
-      border: 1px solid #86c3f2;
+      border: 1px solid #82c1f2;
       border-radius: 10px;
-      padding: 7px 9px;
-      box-shadow: inset 0 1px 4px rgba(8, 68, 128, 0.12);
-    }
-
-    /* ================= LINED-UP BLINKIES / GIFS ================= */
-    .gif-lineup-box {
-      background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255,255,255,0.45),
-          rgba(255,255,255,0.45) 8px,
-          rgba(164,218,255,0.3) 8px,
-          rgba(164,218,255,0.3) 16px
-        ),
-        linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(173,222,255,0.82) 100%);
-      border: 1.5px solid #6ab0e8;
-      border-radius: 14px;
       padding: 8px 10px;
-      box-shadow: 0 3px 9px rgba(8, 68, 128, 0.13), inset 0 1.5px 0 #ffffff;
+      box-shadow: inset 0 1px 4px rgba(7, 63, 120, 0.12);
     }
 
-    .gif-lineup-label {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      color: #0e4d8c;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .gif-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .gif-row img {
-      max-height: 28px;
-      border-radius: 5px;
-      border: 1.5px solid #5ea6e3;
-      background: #dff2ff;
-      box-shadow: 0 2px 5px rgba(8, 68, 128, 0.18);
-    }
-
-    /* ================= TAB 2: VIBE / STATS (LIKES, DISLIKES, DIALS, CALENDAR) ================= */
+    /* ================= TAB 2: VIBE / STATS ================= */
     .bento-four {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -649,7 +503,7 @@
       font-size: 10px;
       font-weight: 700;
       color: #ffffff;
-      background: linear-gradient(180deg, #69c0ff 0%, #1d80d9 49%, #0e63b8 51%, #389ef0 100%);
+      background: linear-gradient(180deg, #6cc2ff 0%, #1d80d9 49%, #0c5fb0 51%, #389ef0 100%);
       padding: 3px 9px;
       border-radius: 8px;
       margin-bottom: 7px;
@@ -657,45 +511,19 @@
       justify-content: space-between;
       align-items: center;
       text-shadow: 0 1px 2px rgba(7, 45, 84, 0.55);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.75);
     }
 
     .mini-box-title.alt {
       background: linear-gradient(180deg, #87d6ff 0%, #3194e8 49%, #1973c7 51%, #57b5ff 100%);
     }
 
-    .compact-list {
-      list-style: none;
-      font-size: 11.5px;
-      line-height: 1.52;
-      color: #1c3d5e;
-    }
+    .compact-list { list-style: none; font-size: 11.5px; line-height: 1.54; color: #1a3b5c; }
+    .compact-list li::before { content: "☆ "; color: #1674cc; font-weight: bold; }
+    .compact-list.dislike li::before { content: "× "; color: #4b7eb0; }
 
-    .compact-list li::before {
-      content: "☆ ";
-      color: #1674cc;
-      font-weight: bold;
-    }
-
-    .compact-list.dislike li::before {
-      content: "× ";
-      color: #4b7eb0;
-    }
-
-    .dials-wrap {
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 4px 0 2px;
-      gap: 6px;
-    }
-
-    .dial-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
+    .dials-wrap { display: flex; justify-content: space-around; align-items: center; padding: 4px 0 2px; gap: 6px; }
+    .dial-unit { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 
     .dial-knob {
       --deg: 45deg;
@@ -704,10 +532,7 @@
       border-radius: 50%;
       border: 2px solid #2474bd;
       background: radial-gradient(circle at 35% 30%, #ffffff 0%, #c4e4ff 55%, #6fb7f5 100%);
-      box-shadow:
-        0 4px 8px rgba(8, 68, 128, 0.24),
-        inset 0 2px 3px #ffffff,
-        inset 0 -2px 4px rgba(8, 68, 128, 0.25);
+      box-shadow: 0 4px 8px rgba(7, 63, 120, 0.25), inset 0 2px 3px #ffffff, inset 0 -2px 4px rgba(7, 63, 120, 0.25);
       position: relative;
       transform: rotate(var(--deg));
       transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -722,17 +547,11 @@
       width: 4px;
       height: 12px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #084480, #2994eb);
+      background: linear-gradient(180deg, #074480, #2994eb);
       box-shadow: 0 0 4px rgba(92, 225, 230, 0.95);
     }
 
-    .dial-name {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      font-weight: 700;
-      color: #114e8a;
-    }
-
+    .dial-name { font-family: 'Silkscreen', monospace; font-size: 9px; font-weight: 700; color: #114e8a; }
     .dial-val {
       font-family: 'Silkscreen', monospace;
       font-size: 8.5px;
@@ -743,139 +562,57 @@
       padding: 0 6px;
     }
 
-    .mini-cal {
-      font-family: 'Silkscreen', monospace;
-      font-size: 8.5px;
-      text-align: center;
-    }
-
-    .cal-month {
-      font-size: 9.5px;
-      font-weight: 700;
-      color: #0b4b8a;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-      padding: 0 4px;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 2px;
-    }
-
-    .cal-head {
-      color: #2f6fad;
-      font-weight: 700;
-      padding-bottom: 2px;
-    }
-
-    .cal-day {
-      padding: 2px 0;
-      border-radius: 4px;
-      color: #204870;
-      background: rgba(255, 255, 255, 0.7);
-    }
-
-    .cal-day.empty {
-      background: transparent;
-    }
-
-    .cal-day.today {
-      background: linear-gradient(180deg, #6cc2ff, #136bc0);
-      color: #ffffff;
-      font-weight: 700;
-      box-shadow: 0 1px 4px rgba(8, 68, 128, 0.35);
-    }
+    .mini-cal { font-family: 'Silkscreen', monospace; font-size: 8.5px; text-align: center; }
+    .cal-month { font-size: 9.5px; font-weight: 700; color: #094887; margin-bottom: 4px; display: flex; justify-content: space-between; padding: 0 4px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
+    .cal-head { color: #2f6fad; font-weight: 700; padding-bottom: 2px; }
+    .cal-day { padding: 2px 0; border-radius: 4px; color: #204870; background: rgba(255,255,255,0.72); }
+    .cal-day.empty { background: transparent; }
+    .cal-day.today { background: linear-gradient(180deg, #6cc2ff, #136bc0); color: #ffffff; font-weight: 700; box-shadow: 0 1px 4px rgba(7, 63, 120, 0.35); }
 
     /* ================= TAB 3: COMMS + TOS ================= */
-    .comms-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .comms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .tier-row {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #86c3f2;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid #82c1f2;
       border-radius: 10px;
       padding: 7px 9px;
       margin-bottom: 7px;
       box-shadow: inset 0 1px 0 #ffffff;
     }
-
-    .tier-row:last-child {
-      margin-bottom: 0;
-    }
-
-    .tier-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      color: #0c4d8d;
-      margin-bottom: 2px;
-    }
-
-    .tier-price {
-      background: linear-gradient(180deg, #6cc2ff, #1877cf);
-      color: #ffffff;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 8.5px;
-    }
-
-    .tier-desc {
-      font-size: 11px;
-      color: #2d5175;
-      line-height: 1.35;
-    }
+    .tier-row:last-child { margin-bottom: 0; }
+    .tier-top { display: flex; justify-content: space-between; align-items: center; font-family: 'Silkscreen', monospace; font-size: 9.5px; color: #0a4987; margin-bottom: 2px; }
+    .tier-price { background: linear-gradient(180deg, #6cc2ff, #1877cf); color: #ffffff; padding: 1px 7px; border-radius: 999px; font-size: 8.5px; }
+    .tier-desc { font-size: 11px; color: #2d5175; line-height: 1.35; }
 
     .tos-box {
       height: 184px;
       overflow-y: auto;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #86c3f2;
+      background: rgba(255,255,255,0.74);
+      border: 1px solid #82c1f2;
       border-radius: 10px;
       padding: 8px 10px;
       font-size: 11.5px;
       line-height: 1.48;
       color: #1f4163;
-      box-shadow: inset 0 1px 4px rgba(8, 68, 128, 0.1);
+      box-shadow: inset 0 1px 4px rgba(7, 63, 120, 0.1);
     }
-
-    .tos-box ul {
-      list-style: none;
-    }
-
-    .tos-box li {
-      margin-bottom: 5px;
-    }
-
-    .tos-box li::before {
-      content: "✧ ";
-      color: #1778d1;
-      font-weight: bold;
-    }
+    .tos-box ul { list-style: none; }
+    .tos-box li { margin-bottom: 5px; }
+    .tos-box li::before { content: "✧ "; color: #1778d1; font-weight: bold; }
 
     /* ================= TAB 4: FRIENDS ================= */
-    .friends-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
+    .friends-list { display: flex; flex-direction: column; gap: 9px; }
     .friend-card {
       background: linear-gradient(180deg, #eef8ff 0%, #cde8ff 100%);
-      border: 1.5px solid #6ab0e8;
+      border: 1.5px solid #63aae6;
       border-radius: 15px;
       padding: 8px 10px;
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 3px 9px rgba(8, 68, 128, 0.12), inset 0 1.5px 0 #ffffff;
+      box-shadow: 0 3px 9px rgba(7, 63, 120, 0.13), inset 0 1.5px 0 #ffffff;
     }
 
     .friend-icon {
@@ -883,59 +620,43 @@
       height: 54px;
       flex-shrink: 0;
       border-radius: 12px;
-      border: 1.5px solid #3591e3;
+      border: 2px solid #ffffff;
       background: #dff2ff;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(8, 68, 128, 0.16);
+      box-shadow: 0 2px 6px rgba(7, 63, 120, 0.18), 0 0 0 1px #3591e3;
     }
+    .friend-icon img { width: 100%; height: 100%; object-fit: cover; }
+    .friend-info { flex: 1; min-width: 0; }
+    .friend-top { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+    .friend-name { font-family: 'Pixelify Sans', sans-serif; font-size: 15px; font-weight: 700; color: #074480; }
+    .friend-tag { font-family: 'Silkscreen', monospace; font-size: 8.5px; background: linear-gradient(180deg, #ffffff, #cde8ff); border: 1px solid #6ab0e8; color: #1266bd; padding: 1px 7px; border-radius: 999px; }
+    .friend-desc { font-size: 11.5px; color: #365b80; line-height: 1.35; }
 
-    .friend-icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .friend-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .friend-top {
+    /* ================= BOTTOM GIF STRIP (NO LABEL/BOX) ================= */
+    .gif-footer-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 2px;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(182,226,255,0.6) 100%);
+      border-top: 1.5px dashed rgba(99, 170, 230, 0.65);
     }
 
-    .friend-name {
-      font-family: 'Pixelify Sans', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: #084480;
-    }
-
-    .friend-tag {
-      font-family: 'Silkscreen', monospace;
-      font-size: 8.5px;
-      background: linear-gradient(180deg, #ffffff, #cde8ff);
-      border: 1px solid #6ab0e8;
-      color: #1266bd;
-      padding: 1px 7px;
-      border-radius: 999px;
-    }
-
-    .friend-desc {
-      font-size: 11.5px;
-      color: #365b80;
-      line-height: 1.35;
+    .gif-footer-row img {
+      max-height: 26px;
+      border-radius: 4px;
+      border: 1px solid #59a3e0;
+      box-shadow: 0 2px 5px rgba(7, 63, 120, 0.16);
     }
 
     .bottom-bar {
       background: linear-gradient(180deg, #d8eeff 0%, #a5d4ff 100%);
-      border-top: 1.5px solid #6ab0e8;
+      border-top: 1.5px solid #63aae6;
       padding: 7px 14px;
       display: flex;
       justify-content: space-between;
@@ -945,48 +666,30 @@
       box-shadow: inset 0 1px 0 #ffffff;
     }
 
-    .social-pills {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
+    .social-pills { display: flex; gap: 6px; flex-wrap: wrap; }
     .mini-link {
       font-family: 'Silkscreen', monospace;
       font-size: 9.5px;
-      color: #084480;
+      color: #074480;
       background: linear-gradient(180deg, #ffffff, #d2ebff);
       border: 1px solid #59a3e0;
       border-radius: 999px;
       padding: 2px 10px;
       text-decoration: none;
-      box-shadow: 0 1px 3px rgba(8, 68, 128, 0.12), inset 0 1px 0 #fff;
+      box-shadow: 0 1px 3px rgba(7, 63, 120, 0.12), inset 0 1px 0 #fff;
     }
-
-    .mini-link:hover {
-      background: linear-gradient(180deg, #54b5ff, #1266bd);
-      color: #ffffff;
-    }
-
-    .watermark {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      color: #1d5791;
-    }
+    .mini-link:hover { background: linear-gradient(180deg, #54b5ff, #1266bd); color: #ffffff; }
+    .watermark { font-family: 'Silkscreen', monospace; font-size: 9.5px; color: #19528c; }
 
     @media (max-width: 540px) {
-      .hero-grid, .bento-four, .comms-grid {
-        grid-template-columns: 1fr;
-      }
-      .top-banner::after {
-        width: 120px;
-      }
+      .hero-grid, .bento-four, .comms-grid { grid-template-columns: 1fr; }
+      .top-banner::after { width: 120px; }
     }
   </style>
 </head>
 <body>
 
-  <div class="bubble" style="width: 56px; height: 56px; left: 8%; animation-duration: 11s; animation-delay: 0s;"></div>
+  <div class="bubble" style="width: 56px; height: 56px; left: 8%; animation-duration: 11s;"></div>
   <div class="bubble" style="width: 34px; height: 34px; left: 24%; animation-duration: 9s; animation-delay: 3s;"></div>
   <div class="bubble" style="width: 72px; height: 72px; left: 78%; animation-duration: 13s; animation-delay: 1.5s;"></div>
   <div class="bubble" style="width: 40px; height: 40px; left: 90%; animation-duration: 10s; animation-delay: 4.5s;"></div>
@@ -996,28 +699,9 @@
   <div class="bg-sparkle" style="bottom: 15%; left: 12%; font-size: 15px; animation-delay: 1.5s;">✧</div>
   <div class="bg-sparkle" style="bottom: 9%; right: 13%; font-size: 20px; animation-delay: 2.1s;">✦</div>
 
-  <!-- ================= BUBBLE BOOT / OPENING SCREEN ================= -->
-  <div id="boot-screen">
-    <div class="bubble" style="width: 64px; height: 64px; left: 15%; animation-duration: 8s;"></div>
-    <div class="bubble" style="width: 46px; height: 46px; left: 72%; animation-duration: 10s; animation-delay: 2s;"></div>
-    <div class="bubble" style="width: 82px; height: 82px; left: 85%; animation-duration: 12s; animation-delay: 4s;"></div>
-
-    <div class="boot-bubble-shell">
-      <div class="boot-top">
-        <span>bubble_boot.exe</span>
-        <span>☆ ✧ ☆</span>
-      </div>
-      <div class="boot-body">
-        <div class="boot-title">welcome ( ˙꒳˙ ) ☆</div>
-        <div class="boot-sub" id="boot-status">loading bubbles... 0%</div>
-        <div class="progress-track">
-          <div class="progress-fill" id="boot-bar"></div>
-        </div>
-        <button class="gel-btn clickable" id="enter-btn" style="opacity: 0.45;" disabled>
-          [ ENTER ] ✧
-        </button>
-      </div>
-    </div>
+  <!-- ================= SIMPLE GLOSSY OPEN BUTTON OVERLAY ================= -->
+  <div id="entry-overlay">
+    <button class="open-orb-btn clickable" id="open-btn">OPEN ☆</button>
   </div>
 
   <!-- ================= OUTER BEZEL + MAIN WINDOW ================= -->
@@ -1041,7 +725,6 @@
         </div>
       </div>
 
-      <!-- 4 TABS + SFX TOGGLE -->
       <div class="nav-bar">
         <div class="tab-group">
           <button class="tab-pill active clickable" data-tab="home">HOME</button>
@@ -1055,7 +738,6 @@
         </button>
       </div>
 
-      <!-- SUB-STATUS RIBBON WITH ARROWS -->
       <div class="status-ribbon">
         <span>VIEWING: <strong id="current-label">HOME</strong></span>
         <div class="page-switch">
@@ -1103,22 +785,9 @@
               </div>
             </div>
           </div>
-
-          <div class="gif-lineup-box">
-            <div class="gif-lineup-label">
-              <span>BLINKIES &amp; GIFS ☆</span>
-              <span>✦ ✧ ✦</span>
-            </div>
-            <div class="gif-row">
-              <img src="image/59pk38.gif" alt="blinkie 1" />
-              <img src="image/tumblr_710f57b01d8d8035e1f14d95b0e3922a_d8295b66_75.gif" alt="mini gif 1" />
-              <img src="image/b9lhd4.gif" alt="blinkie 2" />
-              <img src="image/tumblr_ef2009d1b59c4f2a6ed9611a69541621_2059f5fb_75.gif" alt="mini gif 2" />
-            </div>
-          </div>
         </div>
 
-        <!-- TAB 2: VIBE / STATS (LIKES, DISLIKES, DIALS, CALENDAR) -->
+        <!-- TAB 2: VIBE / STATS -->
         <div class="tab-panel" id="tab-vibe">
           <div class="bento-four">
             <div class="aero-card">
@@ -1195,28 +864,16 @@
                 <span>COMMISSIONS ☆</span>
                 <span>OPEN / ASK</span>
               </div>
-
               <div class="tier-row">
-                <div class="tier-top">
-                  <span>OPTION ONE</span>
-                  <span class="tier-price">$00</span>
-                </div>
+                <div class="tier-top"><span>OPTION ONE</span><span class="tier-price">$00</span></div>
                 <div class="tier-desc">short info about this option ( ˙꒳˙ )</div>
               </div>
-
               <div class="tier-row">
-                <div class="tier-top">
-                  <span>OPTION TWO</span>
-                  <span class="tier-price">$00</span>
-                </div>
+                <div class="tier-top"><span>OPTION TWO</span><span class="tier-price">$00</span></div>
                 <div class="tier-desc">short info about this option ✧</div>
               </div>
-
               <div class="tier-row">
-                <div class="tier-top">
-                  <span>EXTRA / ADD-ON</span>
-                  <span class="tier-price">+$0</span>
-                </div>
+                <div class="tier-top"><span>EXTRA / ADD-ON</span><span class="tier-price">+$0</span></div>
                 <div class="tier-desc">extra details or turnaround note</div>
               </div>
             </div>
@@ -1245,45 +902,27 @@
             <span>FRIENDS LIST ( ´ ▽ ` )ﾉ</span>
             <span>3 ONLINE</span>
           </div>
-
           <div class="friends-list">
             <div class="friend-card">
-              <div class="friend-icon">
-                <img src="image/81a6c79cd32ff1e6137160f2b1ab8bf0.jpg" alt="friend 1" />
-              </div>
+              <div class="friend-icon"><img src="image/81a6c79cd32ff1e6137160f2b1ab8bf0.jpg" alt="friend 1" /></div>
               <div class="friend-info">
-                <div class="friend-top">
-                  <span class="friend-name">friend one</span>
-                  <span class="friend-tag">bestie ☆</span>
-                </div>
+                <div class="friend-top"><span class="friend-name">friend one</span><span class="friend-tag">bestie ☆</span></div>
                 <div class="friend-desc">short description here ( ˙꒳˙ )</div>
               </div>
               <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
             </div>
-
             <div class="friend-card">
-              <div class="friend-icon">
-                <img src="image/b5558eef6e9109ad19e0a80d0719c6c8.jpg" alt="friend 2" />
-              </div>
+              <div class="friend-icon"><img src="image/b5558eef6e9109ad19e0a80d0719c6c8.jpg" alt="friend 2" /></div>
               <div class="friend-info">
-                <div class="friend-top">
-                  <span class="friend-name">friend two</span>
-                  <span class="friend-tag">mutual ✧</span>
-                </div>
+                <div class="friend-top"><span class="friend-name">friend two</span><span class="friend-tag">mutual ✧</span></div>
                 <div class="friend-desc">another short note goes right here</div>
               </div>
               <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
             </div>
-
             <div class="friend-card">
-              <div class="friend-icon">
-                <img src="image/da757d0226764f220596e2a390838e54.jpg" alt="friend 3" />
-              </div>
+              <div class="friend-icon"><img src="image/da757d0226764f220596e2a390838e54.jpg" alt="friend 3" /></div>
               <div class="friend-info">
-                <div class="friend-top">
-                  <span class="friend-name">friend three</span>
-                  <span class="friend-tag">twin ☆</span>
-                </div>
+                <div class="friend-top"><span class="friend-name">friend three</span><span class="friend-tag">twin ☆</span></div>
                 <div class="friend-desc">cool person u should check out</div>
               </div>
               <a href="#" target="_blank" class="gel-btn clickable" onclick="playClick()">VISIT ↗</a>
@@ -1291,6 +930,14 @@
           </div>
         </div>
 
+      </div>
+
+      <!-- GIFS LINED UP AT BOTTOM (NO LABEL) -->
+      <div class="gif-footer-row">
+        <img src="image/59pk38.gif" alt="" />
+        <img src="image/tumblr_710f57b01d8d8035e1f14d95b0e3922a_d8295b66_75.gif" alt="" />
+        <img src="image/b9lhd4.gif" alt="" />
+        <img src="image/tumblr_ef2009d1b59c4f2a6ed9611a69541621_2059f5fb_75.gif" alt="" />
       </div>
 
       <div class="bottom-bar">
@@ -1326,6 +973,11 @@
       osc.stop(audioCtx.currentTime + 0.065);
     }
 
+    document.getElementById('open-btn').addEventListener('click', () => {
+      playClick(620, 1320);
+      document.getElementById('entry-overlay').classList.add('hidden');
+    });
+
     const sfxToggle = document.getElementById('sfx-toggle');
     const sfxLabel = document.getElementById('sfx-label');
     sfxToggle.addEventListener('click', () => {
@@ -1333,31 +985,6 @@
       sfxToggle.classList.toggle('muted', !sfxOn);
       sfxLabel.textContent = sfxOn ? 'SFX: ON ✧' : 'SFX: OFF';
       if (sfxOn) playClick(650, 1100);
-    });
-
-    let pct = 0;
-    const bootBar = document.getElementById('boot-bar');
-    const bootStatus = document.getElementById('boot-status');
-    const enterBtn = document.getElementById('enter-btn');
-    const bootScreen = document.getElementById('boot-screen');
-
-    const loadTimer = setInterval(() => {
-      pct += Math.floor(Math.random() * 18) + 12;
-      if (pct >= 100) {
-        pct = 100;
-        clearInterval(loadTimer);
-        bootStatus.textContent = 'ready! ( ´ ▽ ` )ﾉ';
-        enterBtn.disabled = false;
-        enterBtn.style.opacity = '1';
-      } else {
-        bootStatus.textContent = `loading bubbles... ${pct}%`;
-      }
-      bootBar.style.width = pct + '%';
-    }, 130);
-
-    enterBtn.addEventListener('click', () => {
-      playClick(600, 1300);
-      bootScreen.classList.add('hidden');
     });
 
     const pageOrder = ['home', 'vibe', 'comms', 'friends'];
