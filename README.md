@@ -30,8 +30,3 @@
 ---
 
 
-## ♪ Template Layout Standard (For Future `zxo` Releases)
-
-* **Consistent structure:** `README.md` with quick steps, a change/watch-out table, and clear F2U notes.
-* **Interactive touches:** Toggleable status pills, tab switching, sparkle trail, and optional sound effects.
-* **Easy customization:** Clear labels and short text blocks so anyone can set it up fast.
